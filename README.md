@@ -133,14 +133,6 @@ KAI isn't a finished portfolio. It's a living collection of everything I'm learn
 
 ---
 
-## 📬 Connect
-
-If you enjoy my work or have ideas to share, feel free to reach out or explore my repositories.
-
-⭐ If something here inspires you, consider leaving a star.
-
----
-
 <p align="center">
 
 **Built with curiosity, caffeine, and countless commits.**
