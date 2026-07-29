@@ -2014,7 +2014,7 @@ export default function KAIApp() {
             <Timeline />
             <TechStack />
             <Principles />
-            <Blog />
+            <DevJournal />
             <Contact />
           </main>
           <Footer />
