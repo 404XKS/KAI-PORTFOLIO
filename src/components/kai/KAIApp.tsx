@@ -12,8 +12,7 @@ import {
   Palette,
   Wrench,
   Layers,
-  Mail,
-  Linkedin,
+  MessageCircle,
   Instagram,
   ArrowRight,
   ArrowUpRight,
@@ -767,31 +766,31 @@ const PROJECTS: Project[] = [
     accent: "from-[color:var(--electric)] to-[color:var(--violet-glow)]",
   },
   {
-    id: "electro-lab",
-    name: "ElectroLab",
-    tagline: "A browser sandbox for circuits, waves, and intuition.",
+    id: "atlas",
+    name: "Atlas",
+    tagline: "AI-assisted moodboard for students.",
     status: "Beta",
-    stack: ["React", "Canvas", "TypeScript"],
-    tags: ["physics", "education", "simulation"],
+    stack: ["React", "TypeScript", "AI APIs"],
+    tags: ["creativity", "education", "ai"],
     overview:
-      "ElectroLab lets students prototype circuits and observe waveforms in real time — a lab that fits in a browser tab.",
+      "Atlas helps students collect, cluster, and remix visual references with an AI collaborator that understands intent — not just tags.",
     problem:
-      "Physics simulators are either paywalled, dated, or too heavy for a school laptop.",
+      "Traditional moodboards are static piles of images. Students need a tool that surfaces connections and sparks direction.",
     solution:
-      "A fast Canvas-based simulator with a component-first API and a friendly UI.",
+      "An AI-assisted canvas that groups references, suggests palettes, and generates thematic bridges between disparate ideas.",
     architecture:
-      "Deterministic circuit solver in TypeScript, rendered to Canvas at 60fps with an off-thread scope.",
-    technologies: ["TypeScript", "Canvas 2D", "React"],
+      "React canvas with drag-and-drop, embeddings-based clustering, and an AI gateway for prompt-driven suggestions.",
+    technologies: ["React", "TypeScript", "AI APIs"],
     lessons: [
-      "Explicit component graphs beat implicit reactivity for simulators.",
-      "Tiny, honest visualizations teach more than dashboards.",
+      "Suggestion beats generation for creative tools.",
+      "Layout is the interface — spacing carries meaning.",
     ],
     roadmap: [
-      "Digital logic module",
-      "Shareable circuit URLs",
-      "Guided lesson mode",
+      "Collaborative boards",
+      "Export to Figma",
+      "Voice-driven curation",
     ],
-    icon: Cpu,
+    icon: Palette,
     accent: "from-[color:var(--violet-glow)] to-[color:var(--cyan-glow)]",
   },
   {
@@ -911,15 +910,21 @@ function ProjectCard({
           ))}
         </div>
         <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4">
-          <button
-            onClick={onOpen}
+          <a
+            href="https://github.com/404XKS"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-1 text-sm font-medium text-white transition-colors hover:text-[color:var(--cyan-glow)]"
           >
             View Project <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <button
+            onClick={onOpen}
+            className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-white"
+          >
+            Details →
           </button>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            Source Available
-          </span>
         </div>
       </div>
     </article>
@@ -1092,8 +1097,9 @@ const TIMELINE = [
   { year: "2020", title: "Started programming", body: "First lines of code — Python, then curiosity took over." },
   { year: "2022", title: "Web development", body: "HTML → CSS → JS → React. Built small sites for practice." },
   { year: "2023", title: "First AI project", body: "Wrote a tiny classifier and understood how much I didn't know." },
-  { year: "2024", title: "Started KAI", body: "Began designing a personal operating system to route my work." },
-  { year: "2025", title: "Current", body: "Focused on systems design, orbital mechanics, and shipping." },
+  { year: "2023–2024", title: "Arduino & hardware", body: "Moved bits into atoms — sensors, motors, and microcontrollers." },
+  { year: "2024", title: "Systems & tooling", body: "Deep dives into design systems, DX, and building for the long run." },
+  { year: "2025", title: "KAI started", body: "Began designing this personal operating system to route my work." },
   { year: "2026+", title: "Future goals", body: "Contribute to open-source AI. Build for aerospace. Publish." },
 ];
 
@@ -1435,17 +1441,21 @@ function Contact() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-3">
           {[
-            { icon: Mail, label: "Email", value: "hello@kashika.dev" },
-            { icon: Github, label: "GitHub", value: "github.com/kashika" },
-            { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/kashika" },
-            { icon: Instagram, label: "Instagram", value: "@kashika.builds" },
+            { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
+            { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
+            { icon: Instagram, label: "Instagram", value: "@kashika.builds", href: null },
           ].map((c) => (
             <a
               key={c.label}
-              href="#"
+              href={c.href ?? "#"}
+              target={c.href ? "_blank" : undefined}
+              rel={c.href ? "noopener noreferrer" : undefined}
               onClick={(e) => {
-                e.preventDefault();
-                toast(`${c.label} link placeholder`);
+                if (!c.href) {
+                  e.preventDefault();
+                  navigator.clipboard?.writeText(c.value).catch(() => {});
+                  toast(`${c.label} copied`, { description: c.value });
+                }
               }}
               className="group flex items-center justify-between rounded-xl glass p-4 hover-lift hover:border-[color:var(--electric)]/50"
             >
