@@ -1098,8 +1098,9 @@ const TIMELINE = [
   { year: "2020", title: "Started programming", body: "First lines of code — Python, then curiosity took over." },
   { year: "2022", title: "Web development", body: "HTML → CSS → JS → React. Built small sites for practice." },
   { year: "2023", title: "First AI project", body: "Wrote a tiny classifier and understood how much I didn't know." },
-  { year: "2024", title: "Started KAI", body: "Began designing a personal operating system to route my work." },
-  { year: "2025", title: "Current", body: "Focused on systems design, orbital mechanics, and shipping." },
+  { year: "2023–2024", title: "Arduino & hardware", body: "Moved bits into atoms — sensors, motors, and microcontrollers." },
+  { year: "2024", title: "Systems & tooling", body: "Deep dives into design systems, DX, and building for the long run." },
+  { year: "2025", title: "KAI started", body: "Began designing this personal operating system to route my work." },
   { year: "2026+", title: "Future goals", body: "Contribute to open-source AI. Build for aerospace. Publish." },
 ];
 
