@@ -119,12 +119,12 @@ function BootSequence({ onDone }: { onDone: () => void }) {
   );
 }
 
-/* ---------------- KAI Logo Mark ---------------- */
+/* ---------------- KAI Logo Mark (wordmark) ---------------- */
 
 function KaiMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 72 72"
       fill="none"
       className={className}
       aria-hidden="true"
@@ -136,28 +136,38 @@ function KaiMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="oklch(0.68 0.22 300)" />
         </linearGradient>
       </defs>
-      <circle
-        cx="32"
-        cy="32"
-        r="28"
+      <rect
+        x="4"
+        y="4"
+        width="64"
+        height="64"
+        rx="18"
         stroke="url(#kai-g)"
         strokeWidth="1.5"
-        opacity="0.6"
+        opacity="0.55"
       />
-      <circle
-        cx="32"
-        cy="32"
-        r="20"
+      <rect
+        x="10"
+        y="10"
+        width="52"
+        height="52"
+        rx="14"
         stroke="url(#kai-g)"
-        strokeWidth="1"
-        opacity="0.35"
+        strokeWidth="0.8"
+        opacity="0.25"
       />
-      <path
-        d="M22 20v24M22 32l12-12M22 32l12 12M40 20v24M40 32l6-6M40 32l6 6"
-        stroke="url(#kai-g)"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
+      <text
+        x="36"
+        y="47"
+        textAnchor="middle"
+        fontFamily="Space Grotesk, Inter, sans-serif"
+        fontWeight="800"
+        fontSize="24"
+        letterSpacing="1.5"
+        fill="url(#kai-g)"
+      >
+        KAI
+      </text>
     </svg>
   );
 }
@@ -322,7 +332,7 @@ function TopNav({ onCmd }: { onCmd: () => void }) {
   );
 }
 
-/* ---------------- Hero ---------------- */
+/* ---------------- Hero (3-column) ---------------- */
 
 function Hero() {
   return (
@@ -334,79 +344,12 @@ function Hero() {
       <StarField />
       <Particles />
 
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-6 pb-24 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-        <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs font-mono uppercase tracking-widest text-muted-foreground">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[color:var(--cyan-glow)]" />
-            KAI // v1.0 // online
-          </div>
-          <h1 className="font-display text-6xl font-bold leading-[0.95] tracking-tight sm:text-7xl md:text-8xl">
-            <span className="text-gradient animate-gradient-move">KAI</span>
-          </h1>
-          <p className="mt-3 font-mono text-sm uppercase tracking-[0.35em] text-muted-foreground">
-            Kashika Access Interface
-          </p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            An AI-inspired portfolio built to explore intelligent systems,
-            software engineering, astronomy, and creative technology.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button
-              size="lg"
-              className="group h-11 rounded-full bg-gradient-to-r from-[color:var(--electric)] to-[color:var(--violet-glow)] px-6 text-white shadow-[0_10px_40px_-10px_oklch(0.72_0.2_245/0.7)] hover:opacity-95"
-              asChild
-            >
-              <a href="#projects">
-                <Rocket className="mr-1 h-4 w-4" />
-                Launch Portfolio
-                <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </a>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-11 rounded-full border-white/15 bg-white/5 px-6 text-white hover:bg-white/10"
-              asChild
-            >
-              <a href="#projects">
-                <Sparkles className="mr-1 h-4 w-4" /> Explore Projects
-              </a>
-            </Button>
-            <Button
-              variant="ghost"
-              className="h-11 rounded-full text-muted-foreground hover:text-white"
-              asChild
-            >
-              <a href="#contact">
-                <Github className="mr-1 h-4 w-4" /> GitHub
-              </a>
-            </Button>
-            <Button
-              variant="ghost"
-              className="h-11 rounded-full text-muted-foreground hover:text-white"
-              onClick={() => toast("Resume module — coming soon.")}
-            >
-              <FileText className="mr-1 h-4 w-4" /> Resume
-            </Button>
-          </div>
-
-          <div className="mt-10 grid max-w-md grid-cols-3 gap-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            <div className="glass rounded-lg px-3 py-2">
-              <div className="text-[color:var(--cyan-glow)]">status</div>
-              <div className="mt-1 text-white">operational</div>
-            </div>
-            <div className="glass rounded-lg px-3 py-2">
-              <div className="text-[color:var(--cyan-glow)]">uplink</div>
-              <div className="mt-1 text-white">stable</div>
-            </div>
-            <div className="glass rounded-lg px-3 py-2">
-              <div className="text-[color:var(--cyan-glow)]">core</div>
-              <div className="mt-1 text-white">kai@1.0</div>
-            </div>
-          </div>
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-6 pb-16 lg:grid-cols-[1.05fr_0.9fr_1fr] lg:items-center">
+        <HeroLeft />
+        <KaiCore />
+        <div id="chat" className="scroll-mt-24">
+          <ChatKAI />
         </div>
-
-        <HeroConsole />
       </div>
 
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -416,64 +359,418 @@ function Hero() {
   );
 }
 
-function HeroConsole() {
+function HeroLeft() {
+  const interests = [
+    "Artificial Intelligence",
+    "Astronomy",
+    "Aerospace",
+    "Automation",
+    "Creative Coding",
+    "Engineering",
+  ];
   return (
-    <div className="relative">
-      <div className="absolute -inset-8 -z-10 rounded-[2rem] bg-gradient-to-br from-[color:var(--electric)]/20 via-transparent to-[color:var(--violet-glow)]/20 blur-2xl" />
-      <div className="glass-strong relative rounded-3xl p-6 shadow-[0_30px_80px_-30px_oklch(0.72_0.2_245/0.6)]">
-        <div className="flex items-center justify-between border-b border-white/5 pb-3">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-          </div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            /kai/dashboard
-          </div>
-          <Radar className="h-4 w-4 text-[color:var(--cyan-glow)]" />
-        </div>
+    <div>
+      <div className="mb-5 inline-flex items-center gap-2 rounded-full glass px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+        System online · all systems operational
+      </div>
+      <h1 className="font-display text-6xl font-bold leading-[0.9] tracking-tight sm:text-7xl">
+        <span className="text-gradient animate-gradient-move">KAI</span>
+      </h1>
+      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.35em] text-muted-foreground">
+        Kashika Access Interface
+      </p>
 
-        <div className="relative mt-6 flex items-center justify-center">
-          <div className="relative h-56 w-56">
-            <div className="absolute inset-0 rounded-full border border-white/10 animate-rotate-slow" />
-            <div
-              className="absolute inset-4 rounded-full border border-white/15 animate-rotate-slow"
-              style={{ animationDirection: "reverse", animationDuration: "30s" }}
-            />
-            <div className="absolute inset-10 rounded-full border border-white/20 animate-rotate-slow" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] shadow-[0_0_60px_oklch(0.72_0.2_245/0.6)]">
-                <KaiMark className="h-12 w-12" />
-                <span className="absolute inset-0 rounded-full ring-2 ring-white/20 animate-pulse-glow" />
+      <div className="mt-6 space-y-1">
+        <p className="font-display text-2xl font-semibold text-white sm:text-3xl">
+          Hi, I&apos;m Kashika.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Class 12 Student · AI Enthusiast · Full Stack Developer
+        </p>
+      </div>
+
+      <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+        I build intelligent software, AI systems, and automation — with a soft
+        spot for astronomy, aerospace, and creative engineering.
+      </p>
+
+      <div className="mt-5 flex flex-wrap gap-1.5">
+        {interests.map((i) => (
+          <span
+            key={i}
+            className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/85 transition-colors hover:border-[color:var(--electric)]/50 hover:text-white"
+          >
+            {i}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          className="group h-9 rounded-full bg-gradient-to-r from-[color:var(--electric)] to-[color:var(--violet-glow)] px-4 text-white shadow-[0_10px_30px_-10px_oklch(0.72_0.2_245/0.7)] hover:opacity-95"
+          asChild
+        >
+          <a href="#chat">
+            <MessageCircle className="mr-1 h-3.5 w-3.5" />
+            Chat with KAI
+            <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          className="h-9 rounded-full border-white/15 bg-white/5 px-4 text-white hover:bg-white/10"
+          asChild
+        >
+          <a href="#projects">
+            <Sparkles className="mr-1 h-3.5 w-3.5" /> Explore Projects
+          </a>
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="h-9 rounded-full text-muted-foreground hover:text-white"
+          asChild
+        >
+          <a
+            href="https://github.com/404XKS"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github className="mr-1 h-3.5 w-3.5" /> GitHub
+          </a>
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="h-9 rounded-full text-muted-foreground hover:text-white"
+          onClick={() => toast("Resume module — coming soon.")}
+        >
+          <FileText className="mr-1 h-3.5 w-3.5" /> Resume
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- KAI Core (centerpiece) ---------------- */
+
+function KaiCore() {
+  return (
+    <div className="relative mx-auto flex aspect-square w-full max-w-[380px] items-center justify-center">
+      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[color:var(--electric)]/25 via-transparent to-[color:var(--violet-glow)]/25 blur-3xl" />
+      <div className="absolute inset-1 rounded-full border border-white/10 animate-rotate-slow" />
+      <div
+        className="absolute inset-8 rounded-full border border-white/15 animate-rotate-slow"
+        style={{ animationDirection: "reverse", animationDuration: "30s" }}
+      />
+      <div
+        className="absolute inset-14 rounded-full border border-dashed border-white/15 animate-rotate-slow"
+        style={{ animationDuration: "55s" }}
+      />
+
+      {[0, 60, 120, 180, 240, 300].map((a, i) => (
+        <span
+          key={i}
+          className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--cyan-glow)]"
+          style={{
+            transform: `rotate(${a}deg) translate(165px) rotate(-${a}deg)`,
+            boxShadow: "0 0 16px oklch(0.82 0.16 205 / 0.9)",
+            animation: `twinkle 3s ease-in-out ${i * 0.4}s infinite`,
+          }}
+        />
+      ))}
+
+      <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-[color:var(--electric)]/25 via-[#0a0a14]/90 to-[color:var(--violet-glow)]/25 shadow-[0_0_80px_oklch(0.72_0.2_245/0.5)] backdrop-blur-xl">
+        <span className="absolute inset-0 rounded-full ring-1 ring-white/10 animate-pulse-glow" />
+        <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+          <span className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-[color:var(--cyan-glow)]/70 to-transparent animate-scan" />
+        </span>
+        <div className="relative text-center">
+          <div className="font-display text-5xl font-extrabold tracking-tight text-transparent [background:linear-gradient(120deg,#fff,oklch(0.82_0.16_205),oklch(0.68_0.22_300))] bg-clip-text animate-gradient-move">
+            KAI
+          </div>
+          <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.4em] text-white/50">
+            core · v1.0
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full glass px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        neural core :: online
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Chat with KAI ---------------- */
+
+type ChatMsg = { id: string; role: "user" | "kai"; text: string; time: number };
+
+const KAI_GREETING: ChatMsg = {
+  id: "greet",
+  role: "kai",
+  text: "Hi Kashika! 👋 I'm **KAI**, your personal AI assistant. Ask me about projects, skills, learning journey, technologies, or future plans.",
+  time: Date.now(),
+};
+
+const SUGGESTED_PROMPTS = [
+  "Tell me about your projects",
+  "Show me your tech stack",
+  "What are you learning?",
+  "Why did you build KAI?",
+  "What's next?",
+];
+
+// Swap this for a real API call (OpenAI / Gemini / Lovable AI Gateway) later.
+async function generateKaiReply(input: string): Promise<string> {
+  const q = input.toLowerCase();
+  await new Promise((r) => setTimeout(r, 700 + Math.random() * 700));
+  if (q.includes("project"))
+    return "I'm currently running **AstroScope** (astronomy viewer), **Focusly** (adaptive pomodoro), **Atlas** (AI moodboard), **Gravity Sandbox** (N-body sim) and **KAI** — the interface you're using right now. Scroll to /projects to open any of them.";
+  if (q.includes("stack") || q.includes("tech"))
+    return "**Frontend:** React, TypeScript, Tailwind v4, TanStack Start. **Backend:** Node, SQLite, edge functions. **AI:** LLM APIs, embeddings, prompt orchestration. **Tools:** Vite, Git, Figma.";
+  if (q.includes("learn"))
+    return "Right now: deep learning fundamentals, systems design, and orbital mechanics. On the side — refining taste for design systems and DX.";
+  if ((q.includes("why") || q.includes("build")) && q.includes("kai"))
+    return "Most portfolios feel like resumes. I wanted mine to feel like a **product** — a bootable, keyboard-driven OS that shows how I think, not just what I've done.";
+  if (q.includes("next") || q.includes("future") || q.includes("goal"))
+    return "Contributing to open-source AI, publishing writing on space + software, and prototyping tools a student in 2030 might actually use.";
+  if (q.includes("skill") || q.includes("good at"))
+    return "Frontend engineering, AI/LLM integration, TypeScript, systems thinking, and turning fuzzy ideas into shippable interfaces.";
+  if (q.includes("contact") || q.includes("reach") || q.includes("email"))
+    return "Best channels: **GitHub** → 404XKS · **Discord** → poizonivy0441 · **Instagram** → kash.ikaxoxo.";
+  if (q.match(/^(hi|hey|hello|yo)/))
+    return "Hey! I'm KAI. Ask me anything about Kashika — I'll route you to the right module.";
+  return "Interesting one. I'm still expanding my memory — for now try asking about **projects**, **tech stack**, **what I'm learning**, or **what's next**.";
+}
+
+function ChatKAI() {
+  const [messages, setMessages] = useState<ChatMsg[]>([KAI_GREETING]);
+  const [input, setInput] = useState("");
+  const [typing, setTyping] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [messages, typing]);
+
+  const send = async (text: string) => {
+    const t = text.trim();
+    if (!t || typing) return;
+    const user: ChatMsg = { id: `u-${Date.now()}`, role: "user", text: t, time: Date.now() };
+    setMessages((m) => [...m, user]);
+    setInput("");
+    setTyping(true);
+    const reply = await generateKaiReply(t);
+    setTyping(false);
+    setMessages((m) => [
+      ...m,
+      { id: `k-${Date.now()}`, role: "kai", text: reply, time: Date.now() },
+    ]);
+  };
+
+  return (
+    <div className="glass-strong relative flex h-[560px] flex-col overflow-hidden rounded-3xl p-4 shadow-[0_30px_80px_-30px_oklch(0.72_0.2_245/0.5)]">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[color:var(--electric)]/10 via-transparent to-[color:var(--violet-glow)]/10" />
+
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-white/5 pb-3">
+        <div className="flex items-center gap-2.5">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] shadow-[0_0_20px_oklch(0.72_0.2_245/0.6)]">
+            <span className="font-display text-[10px] font-bold tracking-wider text-white">
+              KAI
+            </span>
+            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0a0a14] bg-emerald-400 animate-pulse" />
+          </div>
+          <div>
+            <div className="text-sm font-semibold text-white">KAI Assistant</div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
+              online · ready to chat
+            </div>
+          </div>
+        </div>
+        <div className="font-mono text-[10px] uppercase tracking-widest text-[color:var(--cyan-glow)]">
+          v1.0
+        </div>
+      </div>
+
+      {/* Messages */}
+      <div ref={scrollRef} className="mt-3 flex-1 space-y-3 overflow-y-auto pr-1">
+        {messages.map((m) => (
+          <ChatBubble key={m.id} msg={m} />
+        ))}
+        {typing && (
+          <div className="flex items-end gap-2">
+            <ChatAvatar role="kai" />
+            <div className="rounded-2xl rounded-bl-sm border border-white/5 bg-white/5 px-3.5 py-2.5">
+              <div className="flex items-center gap-1">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-bounce"
+                  style={{ animationDelay: "0ms" }}
+                />
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-bounce"
+                  style={{ animationDelay: "120ms" }}
+                />
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-bounce"
+                  style={{ animationDelay: "240ms" }}
+                />
+                <span className="ml-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  KAI is thinking
+                </span>
               </div>
             </div>
-            {[0, 72, 144, 216, 288].map((a, i) => (
-              <span
-                key={i}
-                className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--cyan-glow)]"
-                style={{
-                  transform: `rotate(${a}deg) translate(105px) rotate(-${a}deg)`,
-                  boxShadow: "0 0 12px oklch(0.82 0.16 205 / 0.9)",
-                }}
-              />
-            ))}
           </div>
-        </div>
+        )}
+      </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-2 font-mono text-[10px] uppercase tracking-widest">
-          {[
-            { l: "modules", v: "12" },
-            { l: "signals", v: "418" },
-            { l: "uptime", v: "∞" },
-          ].map((s) => (
-            <div key={s.l} className="rounded-lg bg-white/5 px-2 py-2">
-              <div className="text-[color:var(--cyan-glow)]">{s.l}</div>
-              <div className="mt-0.5 text-sm text-white">{s.v}</div>
-            </div>
+      {/* Suggested prompts */}
+      {messages.length <= 1 && !typing && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {SUGGESTED_PROMPTS.map((s) => (
+            <button
+              key={s}
+              onClick={() => send(s)}
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80 transition-colors hover:border-[color:var(--electric)]/60 hover:bg-white/10 hover:text-white"
+            >
+              {s}
+            </button>
           ))}
+        </div>
+      )}
+
+      {/* Composer */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          send(input);
+        }}
+        className="mt-3 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 transition-colors focus-within:border-[color:var(--electric)]/60 focus-within:bg-white/10"
+      >
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Message KAI…"
+          className="flex-1 bg-transparent text-sm text-white placeholder:text-muted-foreground focus:outline-none"
+        />
+        <button
+          type="submit"
+          disabled={!input.trim() || typing}
+          aria-label="Send"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+        >
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </form>
+    </div>
+  );
+}
+
+function ChatAvatar({ role }: { role: "user" | "kai" }) {
+  if (role === "kai") {
+    return (
+      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] font-display text-[9px] font-bold tracking-wider text-white shadow-[0_0_16px_oklch(0.72_0.2_245/0.5)]">
+        KAI
+      </div>
+    );
+  }
+  return (
+    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/10 font-display text-[11px] font-semibold text-white">
+      K
+    </div>
+  );
+}
+
+function ChatBubble({ msg }: { msg: ChatMsg }) {
+  const isUser = msg.role === "user";
+  const time = new Date(msg.time).toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const html = msg.text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return (
+    <div className={`flex items-end gap-2 ${isUser ? "flex-row-reverse" : ""}`}>
+      <ChatAvatar role={msg.role} />
+      <div
+        className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+          isUser
+            ? "rounded-br-sm bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] text-white shadow-[0_10px_30px_-15px_oklch(0.72_0.2_245/0.8)]"
+            : "rounded-bl-sm border border-white/5 bg-white/5 text-white/95"
+        }`}
+      >
+        <div dangerouslySetInnerHTML={{ __html: html }} />
+        <div
+          className={`mt-1 font-mono text-[9px] uppercase tracking-widest ${
+            isUser ? "text-white/70" : "text-muted-foreground"
+          }`}
+        >
+          {time}
         </div>
       </div>
     </div>
+  );
+}
+
+/* ---------------- Home Cards (below hero) ---------------- */
+
+const HOME_CARDS: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+  href?: string;
+}[] = [
+  { icon: Rocket, label: "Current Mission", value: "Ship KAI v1.0", href: "#mission" },
+  { icon: Sparkles, label: "Latest Project", value: "AstroScope", href: "#projects" },
+  { icon: Telescope, label: "Upcoming Goals", value: "Open-source AI", href: "#timeline" },
+  { icon: Signal, label: "AI Status", value: "All systems operational" },
+  { icon: Command, label: "Quick Access", value: "Press ⌘K anywhere" },
+  { icon: Zap, label: "Productivity", value: "Deep focus · 04:12h" },
+];
+
+function HomeCards() {
+  return (
+    <section className="relative mx-auto max-w-6xl px-6 pb-20">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        {HOME_CARDS.map((c) => {
+          const inner = (
+            <>
+              <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[color:var(--electric)]/15 opacity-0 blur-2xl transition-opacity group-hover:opacity-100" />
+              <div className="flex items-start justify-between">
+                <div className="glass-strong flex h-8 w-8 items-center justify-center rounded-lg">
+                  <c.icon className="h-4 w-4 text-[color:var(--cyan-glow)]" />
+                </div>
+                {c.href && (
+                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:text-white" />
+                )}
+              </div>
+              <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                {c.label}
+              </div>
+              <div className="mt-1 font-display text-base font-semibold text-white">
+                {c.value}
+              </div>
+            </>
+          );
+          const className =
+            "group relative overflow-hidden rounded-2xl glass p-4 transition-all hover-lift hover:border-[color:var(--electric)]/40 hover:shadow-[0_20px_50px_-20px_oklch(0.72_0.2_245/0.45)]";
+          return c.href ? (
+            <a key={c.label} href={c.href} className={className}>
+              {inner}
+            </a>
+          ) : (
+            <div key={c.label} className={className}>
+              {inner}
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -1303,114 +1600,126 @@ function Principles() {
 
 /* ---------------- Blog ---------------- */
 
-const POSTS = [
-  {
-    title: "Designing KAI: a portfolio as an operating system",
-    tags: ["design", "systems"],
-    read: 8,
-    date: "Jul 2026",
-    featured: true,
-    excerpt:
-      "Why treat a personal site as a product? Notes on constraint, motion, and shipping something you'd actually use.",
-  },
-  {
-    title: "Orbital mechanics for people who like code",
-    tags: ["astronomy", "physics"],
-    read: 6,
-    date: "Jun 2026",
-    excerpt: "Kepler explained in vectors and small JavaScript demos.",
-  },
-  {
-    title: "How I write with AI without losing my voice",
-    tags: ["ai", "writing"],
-    read: 5,
-    date: "May 2026",
-    excerpt: "Prompts as tools, not authors — and where I draw the line.",
-  },
-  {
-    title: "Local-first is a UX feature",
-    tags: ["product"],
-    read: 4,
-    date: "Apr 2026",
-    excerpt: "What Focusly taught me about shipping without a backend.",
-  },
+type JournalEntry = {
+  date: string;
+  version: string;
+  category: "Design" | "Launch" | "Project" | "Learning" | "Research" | "Planning";
+  status: "Shipped" | "In Orbit" | "Ongoing" | "Experiment" | "Draft";
+  read: number;
+  tags: string[];
+  title: string;
+  body: string;
+};
+
+const JOURNAL: JournalEntry[] = [
+  { date: "Jul 28, 2026", version: "v1.2", category: "Design", status: "Shipped", read: 6, tags: ["design", "hero", "ui"],
+    title: "Redesigned Homepage", body: "Rebuilt the hero as a three-column mission console — intro, KAI core, and a live chat surface. Chat now feels like a real assistant, not a terminal." },
+  { date: "Jul 12, 2026", version: "v1.0", category: "Launch", status: "Shipped", read: 8, tags: ["kai", "systems"],
+    title: "Started KAI", body: "Booted the first version of the Kashika Access Interface — a portfolio built as an operating system, not a resume." },
+  { date: "Jun 24, 2026", version: "v0.4", category: "Project", status: "In Orbit", read: 5, tags: ["astronomy", "threejs"],
+    title: "Built AstroScope", body: "A 3D window on the sky. NASA APIs, WebGL, and a lot of orbital math offloaded to a Web Worker for smoothness." },
+  { date: "Jun 05, 2026", version: "v0.3", category: "Learning", status: "Ongoing", read: 4, tags: ["react", "architecture"],
+    title: "Learning React Architecture", body: "Deep-dive on server components, suspense boundaries, and how routing shapes state in real apps." },
+  { date: "May 18, 2026", version: "v0.2", category: "Research", status: "Experiment", read: 5, tags: ["ai", "memory"],
+    title: "Experimenting with AI Memory", body: "Prototyping long-term memory for KAI using embeddings, running summaries, and a small local vector store." },
+  { date: "May 02, 2026", version: "v0.1", category: "Planning", status: "Draft", read: 3, tags: ["automation"],
+    title: "Planning Automation Engine", body: "Sketching an automation layer so KAI can trigger tasks — reminders, digests, syncing between projects." },
 ];
 
-function Blog() {
+const JOURNAL_CATEGORIES = ["All", "Design", "Launch", "Project", "Learning", "Research", "Planning"] as const;
+
+function DevJournal() {
   const [q, setQ] = useState("");
-  const filtered = POSTS.filter((p) =>
-    (p.title + p.tags.join(" ")).toLowerCase().includes(q.toLowerCase()),
+  const [cat, setCat] = useState<(typeof JOURNAL_CATEGORIES)[number]>("All");
+  const filtered = JOURNAL.filter(
+    (j) =>
+      (cat === "All" || j.category === cat) &&
+      (j.title + j.body + j.tags.join(" ")).toLowerCase().includes(q.toLowerCase()),
   );
-  const featured = filtered.find((p) => p.featured);
-  const rest = filtered.filter((p) => !p.featured);
   return (
     <Section
       id="blog"
-      eyebrow="Transmission log"
-      title="Field notes"
-      intro="Occasional writing on what I'm building, breaking, and learning."
+      eyebrow="Developer journal"
+      title="Build log"
+      intro="An engineering notebook — decisions, experiments, and what's shipping next."
     >
-      <div className="mb-6 flex items-center gap-3">
-        <div className="relative w-full max-w-sm">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-xs">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search posts, tags..."
+            placeholder="Search entries, tags..."
             className="rounded-full border-white/10 bg-white/5 pl-9 text-white placeholder:text-muted-foreground"
           />
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          {filtered.length} entries
-        </span>
+        <div className="flex flex-wrap gap-1.5">
+          {JOURNAL_CATEGORIES.map((c) => (
+            <button
+              key={c}
+              onClick={() => setCat(c)}
+              className={`rounded-full border px-3 py-1 text-xs transition-colors ${
+                cat === c
+                  ? "border-white/15 bg-white/10 text-white"
+                  : "border-transparent text-muted-foreground hover:text-white"
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {featured && (
-          <article className="group relative overflow-hidden rounded-2xl glass-strong p-6 lg:col-span-2 lg:row-span-2 hover-lift hover:border-[color:var(--electric)]/40">
-            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[color:var(--violet-glow)]/20 blur-3xl" />
-            <Badge className="rounded-full bg-white/10 text-white">Featured</Badge>
-            <h3 className="mt-4 font-display text-3xl font-semibold text-white group-hover:text-gradient">
-              {featured.title}
-            </h3>
-            <p className="mt-3 max-w-lg text-muted-foreground">{featured.excerpt}</p>
-            <div className="mt-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              <span>{featured.date}</span>
-              <span>•</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3 w-3" /> {featured.read} min
+
+      <div className="relative">
+        <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-[color:var(--electric)]/50 via-white/10 to-transparent md:left-8" />
+        <div className="space-y-4">
+          {filtered.map((j) => (
+            <article
+              key={j.title}
+              className="group relative ml-10 rounded-2xl glass p-5 transition-all hover-lift hover:border-[color:var(--electric)]/40 md:ml-16"
+            >
+              <span className="absolute -left-[26px] top-6 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] ring-4 ring-[#050505] md:-left-[42px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
               </span>
-              <span>•</span>
-              <span>{featured.tags.join(" · ")}</span>
-            </div>
-          </article>
-        )}
-        {rest.map((p) => (
-          <article
-            key={p.title}
-            className="group glass rounded-2xl p-5 hover-lift hover:border-[color:var(--electric)]/40"
-          >
-            <div className="flex flex-wrap gap-1.5">
-              {p.tags.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
-                >
-                  #{t}
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                <span>{j.date}</span>
+                <span>·</span>
+                <span className="text-[color:var(--cyan-glow)]">{j.version}</span>
+                <span>·</span>
+                <span>{j.category}</span>
+                <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-white">
+                  <span className="h-1 w-1 rounded-full bg-emerald-400" />
+                  {j.status}
                 </span>
-              ))}
+              </div>
+              <h3 className="mt-3 font-display text-xl font-semibold text-white transition-colors group-hover:text-[color:var(--cyan-glow)]">
+                {j.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{j.body}</p>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {j.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
+                    >
+                      #{t}
+                    </span>
+                  ))}
+                </div>
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  <Clock className="h-3 w-3" />
+                  {j.read} min read
+                </span>
+              </div>
+            </article>
+          ))}
+          {filtered.length === 0 && (
+            <div className="ml-10 rounded-xl glass p-6 text-center text-sm text-muted-foreground md:ml-16">
+              No entries match — try a different search or category.
             </div>
-            <h3 className="mt-3 font-display text-lg font-semibold text-white group-hover:text-[color:var(--cyan-glow)]">
-              {p.title}
-            </h3>
-            <p className="mt-2 text-sm text-muted-foreground">{p.excerpt}</p>
-            <div className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              <span>{p.date}</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3 w-3" /> {p.read} min
-              </span>
-            </div>
-          </article>
-        ))}
+          )}
+        </div>
       </div>
     </Section>
   );
@@ -1443,7 +1752,7 @@ function Contact() {
           {[
             { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
             { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
-            { icon: Instagram, label: "Instagram", value: "@kashika.builds", href: null },
+            { icon: Instagram, label: "Instagram", value: "@kash.ikaxoxo", href: "https://instagram.com/kash.ikaxoxo" },
           ].map((c) => (
             <a
               key={c.label}
@@ -1697,6 +2006,7 @@ export default function KAIApp() {
           <TopNav onCmd={() => setCmdOpen(true)} />
           <main>
             <Hero />
+            <HomeCards />
             <About />
             <Mission />
             <Projects />
@@ -1705,7 +2015,7 @@ export default function KAIApp() {
             <Timeline />
             <TechStack />
             <Principles />
-            <Blog />
+            <DevJournal />
             <Contact />
           </main>
           <Footer />
