@@ -1447,10 +1447,15 @@ function Contact() {
           ].map((c) => (
             <a
               key={c.label}
-              href="#"
+              href={c.href ?? "#"}
+              target={c.href ? "_blank" : undefined}
+              rel={c.href ? "noopener noreferrer" : undefined}
               onClick={(e) => {
-                e.preventDefault();
-                toast(`${c.label} link placeholder`);
+                if (!c.href) {
+                  e.preventDefault();
+                  navigator.clipboard?.writeText(c.value).catch(() => {});
+                  toast(`${c.label} copied`, { description: c.value });
+                }
               }}
               className="group flex items-center justify-between rounded-xl glass p-4 hover-lift hover:border-[color:var(--electric)]/50"
             >
