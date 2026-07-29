@@ -1441,10 +1441,9 @@ function Contact() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-3">
           {[
-            { icon: Mail, label: "Email", value: "hello@kashika.dev" },
-            { icon: Github, label: "GitHub", value: "github.com/kashika" },
-            { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/kashika" },
-            { icon: Instagram, label: "Instagram", value: "@kashika.builds" },
+            { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
+            { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
+            { icon: Instagram, label: "Instagram", value: "@kashika.builds", href: null },
           ].map((c) => (
             <a
               key={c.label}
