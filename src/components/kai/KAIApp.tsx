@@ -1228,7 +1228,7 @@ const METRICS = [
   { label: "Projects built", value: 14 },
   { label: "Years coding", value: 5 },
   { label: "Technologies", value: 22 },
-  { label: "Certificates", value: 9 },
+  { label: "Certificates", value: 20 },
   { label: "Experiments", value: 48 },
   { label: "Portfolio versions", value: 6 },
 ];
