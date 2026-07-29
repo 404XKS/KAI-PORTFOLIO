@@ -1752,7 +1752,7 @@ function Contact() {
           {[
             { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
             { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
-            { icon: Instagram, label: "Instagram", value: "@kashika.builds", href: null },
+            { icon: Instagram, label: "Instagram", value: "@kash.ikaxoxo", href: "https://instagram.com/kash.ikaxoxo" },
           ].map((c) => (
             <a
               key={c.label}
