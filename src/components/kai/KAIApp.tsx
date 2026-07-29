@@ -1600,114 +1600,126 @@ function Principles() {
 
 /* ---------------- Blog ---------------- */
 
-const POSTS = [
-  {
-    title: "Designing KAI: a portfolio as an operating system",
-    tags: ["design", "systems"],
-    read: 8,
-    date: "Jul 2026",
-    featured: true,
-    excerpt:
-      "Why treat a personal site as a product? Notes on constraint, motion, and shipping something you'd actually use.",
-  },
-  {
-    title: "Orbital mechanics for people who like code",
-    tags: ["astronomy", "physics"],
-    read: 6,
-    date: "Jun 2026",
-    excerpt: "Kepler explained in vectors and small JavaScript demos.",
-  },
-  {
-    title: "How I write with AI without losing my voice",
-    tags: ["ai", "writing"],
-    read: 5,
-    date: "May 2026",
-    excerpt: "Prompts as tools, not authors — and where I draw the line.",
-  },
-  {
-    title: "Local-first is a UX feature",
-    tags: ["product"],
-    read: 4,
-    date: "Apr 2026",
-    excerpt: "What Focusly taught me about shipping without a backend.",
-  },
+type JournalEntry = {
+  date: string;
+  version: string;
+  category: "Design" | "Launch" | "Project" | "Learning" | "Research" | "Planning";
+  status: "Shipped" | "In Orbit" | "Ongoing" | "Experiment" | "Draft";
+  read: number;
+  tags: string[];
+  title: string;
+  body: string;
+};
+
+const JOURNAL: JournalEntry[] = [
+  { date: "Jul 28, 2026", version: "v1.2", category: "Design", status: "Shipped", read: 6, tags: ["design", "hero", "ui"],
+    title: "Redesigned Homepage", body: "Rebuilt the hero as a three-column mission console — intro, KAI core, and a live chat surface. Chat now feels like a real assistant, not a terminal." },
+  { date: "Jul 12, 2026", version: "v1.0", category: "Launch", status: "Shipped", read: 8, tags: ["kai", "systems"],
+    title: "Started KAI", body: "Booted the first version of the Kashika Access Interface — a portfolio built as an operating system, not a resume." },
+  { date: "Jun 24, 2026", version: "v0.4", category: "Project", status: "In Orbit", read: 5, tags: ["astronomy", "threejs"],
+    title: "Built AstroScope", body: "A 3D window on the sky. NASA APIs, WebGL, and a lot of orbital math offloaded to a Web Worker for smoothness." },
+  { date: "Jun 05, 2026", version: "v0.3", category: "Learning", status: "Ongoing", read: 4, tags: ["react", "architecture"],
+    title: "Learning React Architecture", body: "Deep-dive on server components, suspense boundaries, and how routing shapes state in real apps." },
+  { date: "May 18, 2026", version: "v0.2", category: "Research", status: "Experiment", read: 5, tags: ["ai", "memory"],
+    title: "Experimenting with AI Memory", body: "Prototyping long-term memory for KAI using embeddings, running summaries, and a small local vector store." },
+  { date: "May 02, 2026", version: "v0.1", category: "Planning", status: "Draft", read: 3, tags: ["automation"],
+    title: "Planning Automation Engine", body: "Sketching an automation layer so KAI can trigger tasks — reminders, digests, syncing between projects." },
 ];
 
-function Blog() {
+const JOURNAL_CATEGORIES = ["All", "Design", "Launch", "Project", "Learning", "Research", "Planning"] as const;
+
+function DevJournal() {
   const [q, setQ] = useState("");
-  const filtered = POSTS.filter((p) =>
-    (p.title + p.tags.join(" ")).toLowerCase().includes(q.toLowerCase()),
+  const [cat, setCat] = useState<(typeof JOURNAL_CATEGORIES)[number]>("All");
+  const filtered = JOURNAL.filter(
+    (j) =>
+      (cat === "All" || j.category === cat) &&
+      (j.title + j.body + j.tags.join(" ")).toLowerCase().includes(q.toLowerCase()),
   );
-  const featured = filtered.find((p) => p.featured);
-  const rest = filtered.filter((p) => !p.featured);
   return (
     <Section
       id="blog"
-      eyebrow="Transmission log"
-      title="Field notes"
-      intro="Occasional writing on what I'm building, breaking, and learning."
+      eyebrow="Developer journal"
+      title="Build log"
+      intro="An engineering notebook — decisions, experiments, and what's shipping next."
     >
-      <div className="mb-6 flex items-center gap-3">
-        <div className="relative w-full max-w-sm">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-xs">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search posts, tags..."
+            placeholder="Search entries, tags..."
             className="rounded-full border-white/10 bg-white/5 pl-9 text-white placeholder:text-muted-foreground"
           />
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          {filtered.length} entries
-        </span>
+        <div className="flex flex-wrap gap-1.5">
+          {JOURNAL_CATEGORIES.map((c) => (
+            <button
+              key={c}
+              onClick={() => setCat(c)}
+              className={`rounded-full border px-3 py-1 text-xs transition-colors ${
+                cat === c
+                  ? "border-white/15 bg-white/10 text-white"
+                  : "border-transparent text-muted-foreground hover:text-white"
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {featured && (
-          <article className="group relative overflow-hidden rounded-2xl glass-strong p-6 lg:col-span-2 lg:row-span-2 hover-lift hover:border-[color:var(--electric)]/40">
-            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[color:var(--violet-glow)]/20 blur-3xl" />
-            <Badge className="rounded-full bg-white/10 text-white">Featured</Badge>
-            <h3 className="mt-4 font-display text-3xl font-semibold text-white group-hover:text-gradient">
-              {featured.title}
-            </h3>
-            <p className="mt-3 max-w-lg text-muted-foreground">{featured.excerpt}</p>
-            <div className="mt-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              <span>{featured.date}</span>
-              <span>•</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3 w-3" /> {featured.read} min
+
+      <div className="relative">
+        <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-[color:var(--electric)]/50 via-white/10 to-transparent md:left-8" />
+        <div className="space-y-4">
+          {filtered.map((j) => (
+            <article
+              key={j.title}
+              className="group relative ml-10 rounded-2xl glass p-5 transition-all hover-lift hover:border-[color:var(--electric)]/40 md:ml-16"
+            >
+              <span className="absolute -left-[26px] top-6 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] ring-4 ring-[#050505] md:-left-[42px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
               </span>
-              <span>•</span>
-              <span>{featured.tags.join(" · ")}</span>
-            </div>
-          </article>
-        )}
-        {rest.map((p) => (
-          <article
-            key={p.title}
-            className="group glass rounded-2xl p-5 hover-lift hover:border-[color:var(--electric)]/40"
-          >
-            <div className="flex flex-wrap gap-1.5">
-              {p.tags.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
-                >
-                  #{t}
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                <span>{j.date}</span>
+                <span>·</span>
+                <span className="text-[color:var(--cyan-glow)]">{j.version}</span>
+                <span>·</span>
+                <span>{j.category}</span>
+                <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-white">
+                  <span className="h-1 w-1 rounded-full bg-emerald-400" />
+                  {j.status}
                 </span>
-              ))}
+              </div>
+              <h3 className="mt-3 font-display text-xl font-semibold text-white transition-colors group-hover:text-[color:var(--cyan-glow)]">
+                {j.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{j.body}</p>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {j.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
+                    >
+                      #{t}
+                    </span>
+                  ))}
+                </div>
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  <Clock className="h-3 w-3" />
+                  {j.read} min read
+                </span>
+              </div>
+            </article>
+          ))}
+          {filtered.length === 0 && (
+            <div className="ml-10 rounded-xl glass p-6 text-center text-sm text-muted-foreground md:ml-16">
+              No entries match — try a different search or category.
             </div>
-            <h3 className="mt-3 font-display text-lg font-semibold text-white group-hover:text-[color:var(--cyan-glow)]">
-              {p.title}
-            </h3>
-            <p className="mt-2 text-sm text-muted-foreground">{p.excerpt}</p>
-            <div className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              <span>{p.date}</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3 w-3" /> {p.read} min
-              </span>
-            </div>
-          </article>
-        ))}
+          )}
+        </div>
       </div>
     </Section>
   );
