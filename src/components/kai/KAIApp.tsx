@@ -119,12 +119,12 @@ function BootSequence({ onDone }: { onDone: () => void }) {
   );
 }
 
-/* ---------------- KAI Logo Mark ---------------- */
+/* ---------------- KAI Logo Mark (wordmark) ---------------- */
 
 function KaiMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 72 72"
       fill="none"
       className={className}
       aria-hidden="true"
@@ -136,28 +136,38 @@ function KaiMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="oklch(0.68 0.22 300)" />
         </linearGradient>
       </defs>
-      <circle
-        cx="32"
-        cy="32"
-        r="28"
+      <rect
+        x="4"
+        y="4"
+        width="64"
+        height="64"
+        rx="18"
         stroke="url(#kai-g)"
         strokeWidth="1.5"
-        opacity="0.6"
+        opacity="0.55"
       />
-      <circle
-        cx="32"
-        cy="32"
-        r="20"
+      <rect
+        x="10"
+        y="10"
+        width="52"
+        height="52"
+        rx="14"
         stroke="url(#kai-g)"
-        strokeWidth="1"
-        opacity="0.35"
+        strokeWidth="0.8"
+        opacity="0.25"
       />
-      <path
-        d="M22 20v24M22 32l12-12M22 32l12 12M40 20v24M40 32l6-6M40 32l6 6"
-        stroke="url(#kai-g)"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
+      <text
+        x="36"
+        y="47"
+        textAnchor="middle"
+        fontFamily="Space Grotesk, Inter, sans-serif"
+        fontWeight="800"
+        fontSize="24"
+        letterSpacing="1.5"
+        fill="url(#kai-g)"
+      >
+        KAI
+      </text>
     </svg>
   );
 }
