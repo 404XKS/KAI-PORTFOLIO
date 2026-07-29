@@ -2006,6 +2006,7 @@ export default function KAIApp() {
           <TopNav onCmd={() => setCmdOpen(true)} />
           <main>
             <Hero />
+            <HomeCards />
             <About />
             <Mission />
             <Projects />
