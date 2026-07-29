@@ -911,15 +911,21 @@ function ProjectCard({
           ))}
         </div>
         <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4">
-          <button
-            onClick={onOpen}
+          <a
+            href="https://github.com/404XKS"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-1 text-sm font-medium text-white transition-colors hover:text-[color:var(--cyan-glow)]"
           >
             View Project <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <button
+            onClick={onOpen}
+            className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-white"
+          >
+            Details →
           </button>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            Source Available
-          </span>
         </div>
       </div>
     </article>
