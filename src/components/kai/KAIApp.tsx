@@ -265,7 +265,7 @@ const NAV = [
   { id: "timeline", label: "Timeline" },
   { id: "stack", label: "Stack" },
   { id: "principles", label: "Principles" },
-  { id: "blog", label: "Log" },
+  { id: "principles", label: "Principles" },
   { id: "contact", label: "Contact" },
 ];
 
