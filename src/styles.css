@@ -40,6 +40,8 @@
   --color-electric: var(--electric);
   --color-cyan-glow: var(--cyan-glow);
   --color-violet-glow: var(--violet-glow);
+  --color-lavender: var(--lavender);
+  --color-moonlight: var(--moonlight);
   --color-aurora-1: var(--aurora-1);
   --color-aurora-2: var(--aurora-2);
   --color-aurora-3: var(--aurora-3);
@@ -47,6 +49,7 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", "Segoe Script", cursive;
 }
 
 :root {
