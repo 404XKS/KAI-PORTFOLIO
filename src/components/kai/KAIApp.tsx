@@ -491,9 +491,28 @@ function KaiCore() {
           <span className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-[color:var(--cyan-glow)]/70 to-transparent animate-scan" />
         </span>
         <div className="relative text-center">
-          <div className="text-gradient animate-gradient-move font-display text-5xl font-extrabold tracking-tight">
-            KAI
-          </div>
+          <svg viewBox="0 0 140 48" className="h-12 w-36" aria-hidden="true">
+            <defs>
+              <linearGradient id="core-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ffffff" />
+                <stop offset="0.5" stopColor="oklch(0.82 0.16 205)" />
+                <stop offset="1" stopColor="oklch(0.7 0.22 300)" />
+              </linearGradient>
+            </defs>
+            <text
+              x="70"
+              y="37"
+              textAnchor="middle"
+              fontFamily="Space Grotesk, Inter, sans-serif"
+              fontWeight="800"
+              fontSize="40"
+              letterSpacing="2"
+              fill="url(#core-g)"
+            >
+              KAI
+            </text>
+          </svg>
+
 
           <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.4em] text-white/50">
             core · v1.0
