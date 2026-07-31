@@ -265,9 +265,9 @@ const NAV = [
   { id: "timeline", label: "Timeline" },
   { id: "stack", label: "Stack" },
   { id: "principles", label: "Principles" },
-  { id: "principles", label: "Principles" },
   { id: "contact", label: "Contact" },
 ];
+
 
 function TopNav({ onCmd }: { onCmd: () => void }) {
   const [active, setActive] = useState("home");
