@@ -1422,38 +1422,82 @@ const TIMELINE = [
   { year: "2026+", title: "Future goals", body: "Contribute to open-source AI. Build for aerospace. Publish." },
 ];
 
+const RECENT_NOTES = [
+  { when: "this week", text: "Softened KAI's whole interface — more moonlight, less dashboard." },
+  { when: "last month", text: "Gave KAI a voice. She's curious now, not just correct." },
+  { when: "ongoing", text: "Reading about orbital mechanics before bed. It's working. Mostly." },
+];
+
 function Timeline() {
   return (
     <Section
       id="timeline"
-      eyebrow="Mission log"
-      title="Development timeline"
-      intro="A short flight recorder of how we got here."
+      eyebrow="Flight recorder"
+      title="How I got here"
+      intro="A quiet log of the years, kept mostly for myself."
     >
-      <ol className="relative border-l border-white/10 pl-8">
-        {TIMELINE.map((t, i) => (
-          <li key={t.year} className="relative mb-10 last:mb-0">
-            <span className="absolute -left-[37px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#050505] ring-2 ring-[color:var(--electric)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-pulse" />
-            </span>
-            <div
-              className="glass rounded-xl p-5 transition-all hover:border-[color:var(--electric)]/40 hover:translate-x-1"
-              style={{ animationDelay: `${i * 100}ms` }}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.55fr_1fr]">
+        <ol className="relative pl-8">
+          <span className="absolute left-0 top-2 bottom-6 w-px bg-gradient-to-b from-[color:var(--cyan-glow)]/50 via-[color:var(--lavender)]/25 to-transparent" />
+          {TIMELINE.map((t, i) => (
+            <li
+              key={t.year}
+              className={`relative mb-8 last:mb-0 ${i % 2 ? "lg:ml-8" : ""}`}
             >
-              <div className="font-mono text-[10px] uppercase tracking-widest text-[color:var(--cyan-glow)]">
-                {t.year}
+              <span className="absolute -left-[38px] top-5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#070917] ring-1 ring-[color:var(--lavender)]/50">
+                <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-twinkle" />
+              </span>
+              <div className="group gradient-border relative overflow-hidden rounded-[1.75rem] glass p-6 hover-lift hover:[&]:-translate-y-1">
+                <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--cyan-glow)]/90">
+                  {t.year}
+                </div>
+                <div className="mt-2 font-display text-xl font-medium text-white">
+                  {t.title}
+                </div>
+                <p className="mt-1.5 text-sm font-light leading-relaxed text-muted-foreground">
+                  {t.body}
+                </p>
               </div>
-              <div className="mt-1 font-display text-lg font-semibold text-white">
-                {t.title}
-              </div>
-              <p className="mt-1 text-sm text-muted-foreground">{t.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <aside className="lg:mt-10">
+          <div className="gradient-border relative overflow-hidden rounded-[2rem] glass-strong p-7">
+            <span className="gradient-border-glow" />
+            <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[color:var(--lavender)]/20 blur-3xl animate-halo" />
+            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--lavender)]">
+              Margin notes
             </div>
-          </li>
-        ))}
-      </ol>
+            <ul className="mt-5 space-y-5">
+              {RECENT_NOTES.map((n) => (
+                <li key={n.text} className="relative pl-5">
+                  <span className="absolute left-0 top-2 h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)]/80" />
+                  <p className="font-hand text-lg leading-snug text-white/90">
+                    {n.text}
+                  </p>
+                  <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
+                    {n.when}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 border-t border-white/5 pt-5">
+              <p className="text-sm font-light italic leading-relaxed text-muted-foreground">
+                &ldquo;We are a way for the cosmos to know itself.&rdquo;
+              </p>
+              <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground/70">
+                — Carl Sagan
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
     </Section>
   );
 }
+
 
 /* ---------------- Tech Stack ---------------- */
 
