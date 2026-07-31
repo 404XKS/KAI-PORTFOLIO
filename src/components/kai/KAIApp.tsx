@@ -2038,7 +2038,7 @@ export default function KAIApp() {
             <TechStack />
             <Principles />
             <Contact />
-            <Contact />
+
           </main>
           <Footer />
           {secret && <Satellite2D />}
