@@ -373,6 +373,15 @@ function HeroLeft() {
       <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.35em] text-muted-foreground">
         Kashika Access Interface
       </p>
+      <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          username
+        </span>
+        <span className="font-mono text-xs text-[color:var(--cyan-glow)]">
+          kash.ikaxoxo
+        </span>
+      </div>
+
 
       <div className="mt-6 space-y-1">
         <p className="font-display text-2xl font-semibold text-white sm:text-3xl">
