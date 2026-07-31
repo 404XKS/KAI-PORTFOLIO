@@ -123,12 +123,7 @@ function BootSequence({ onDone }: { onDone: () => void }) {
 
 function KaiMark({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 72 72"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 72 72" fill="none" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="kai-g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="oklch(0.82 0.16 205)" />
@@ -136,39 +131,37 @@ function KaiMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="oklch(0.68 0.22 300)" />
         </linearGradient>
       </defs>
-      <rect
-        x="4"
-        y="4"
-        width="64"
-        height="64"
-        rx="18"
+      {/* hex-cut aperture frame */}
+      <path
+        d="M36 3.5 63.5 19v34L36 68.5 8.5 53V19z"
         stroke="url(#kai-g)"
-        strokeWidth="1.5"
+        strokeWidth="1.6"
         opacity="0.55"
       />
-      <rect
-        x="10"
-        y="10"
-        width="52"
-        height="52"
-        rx="14"
+      <path
+        d="M36 10 57.5 22.2v27.6L36 62 14.5 49.8V22.2z"
         stroke="url(#kai-g)"
         strokeWidth="0.8"
-        opacity="0.25"
+        opacity="0.22"
       />
-      <text
-        x="36"
-        y="47"
-        textAnchor="middle"
-        fontFamily="Space Grotesk, Inter, sans-serif"
-        fontWeight="800"
-        fontSize="24"
-        letterSpacing="1.5"
-        fill="url(#kai-g)"
+      {/* K A I built from strokes */}
+      <g
+        stroke="url(#kai-g)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       >
-        KAI
-      </text>
+        {/* K */}
+        <path d="M22 26v20" />
+        <path d="M32 26 22.5 36 32 46" />
+        {/* A */}
+        <path d="M37 46 43 26l6 20" />
+        <path d="M39.5 39.5h7" />
+        {/* I */}
+        <path d="M55 26v20" />
+      </g>
     </svg>
+
   );
 }
 
