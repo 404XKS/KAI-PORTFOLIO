@@ -22,8 +22,6 @@ import {
   Radar,
   Signal,
   ChevronRight,
-  Search,
-  Clock,
   Command,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
