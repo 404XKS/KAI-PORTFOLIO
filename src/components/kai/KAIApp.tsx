@@ -1641,28 +1641,43 @@ function Principles() {
     <Section
       id="principles"
       eyebrow="Operating manual"
-      title="Engineering principles"
-      intro="What I try to hold to, whether anyone's watching or not."
+      title={
+        <>
+          Things I try to <span className="text-lavender-gradient">hold to</span>
+        </>
+      }
+      intro="Whether anyone's watching or not."
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
         {PRINCIPLES.map((p, i) => (
           <div
             key={p.title}
-            className="group relative overflow-hidden rounded-xl glass p-5 hover-lift hover:border-[color:var(--electric)]/40"
+            className={`group gradient-border relative break-inside-avoid overflow-hidden rounded-[1.75rem] glass hover-lift hover:[&]:-translate-y-1 ${
+              i % 3 === 0 ? "p-7" : "p-5"
+            }`}
           >
-            <div className="font-mono text-[10px] uppercase tracking-widest text-[color:var(--cyan-glow)]">
-              /P.{String(i + 1).padStart(2, "0")}
+            <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <span className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[color:var(--lavender)]/15 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--cyan-glow)]/80">
+              {String(i + 1).padStart(2, "0")}
             </div>
-            <div className="mt-2 font-display text-lg font-semibold text-white">
+            <div
+              className={`mt-2 font-display font-medium text-white ${
+                i % 3 === 0 ? "text-2xl" : "text-lg"
+              }`}
+            >
               {p.title}
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">{p.body}</p>
+            <p className="mt-1.5 text-sm font-light leading-relaxed text-muted-foreground">
+              {p.body}
+            </p>
           </div>
         ))}
       </div>
     </Section>
   );
 }
+
 
 /* ---------------- (Build log removed — notes folded into Timeline) ---------------- */
 
