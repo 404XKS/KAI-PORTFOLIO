@@ -514,7 +514,7 @@ type ChatMsg = { id: string; role: "user" | "kai"; text: string; time: number };
 const KAI_GREETING: ChatMsg = {
   id: "greet",
   role: "kai",
-  text: "Hi Kashika! 👋 I'm **KAI**, your personal AI assistant. Ask me about projects, skills, learning journey, technologies, or future plans.",
+  text: "Hi 👋 I'm **KAI**, Kashika Access Interface. Ask me about projects, skills, the learning journey, the tech stack, or what's next.",
   time: Date.now(),
 };
 
