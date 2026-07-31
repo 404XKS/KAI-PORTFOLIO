@@ -2037,7 +2037,7 @@ export default function KAIApp() {
             <Timeline />
             <TechStack />
             <Principles />
-            <DevJournal />
+            <Contact />
             <Contact />
           </main>
           <Footer />
