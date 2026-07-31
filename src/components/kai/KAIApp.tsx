@@ -22,8 +22,6 @@ import {
   Radar,
   Signal,
   ChevronRight,
-  Search,
-  Clock,
   Command,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -265,9 +263,9 @@ const NAV = [
   { id: "timeline", label: "Timeline" },
   { id: "stack", label: "Stack" },
   { id: "principles", label: "Principles" },
-  { id: "blog", label: "Log" },
   { id: "contact", label: "Contact" },
 ];
+
 
 function TopNav({ onCmd }: { onCmd: () => void }) {
   const [active, setActive] = useState("home");
@@ -1422,38 +1420,82 @@ const TIMELINE = [
   { year: "2026+", title: "Future goals", body: "Contribute to open-source AI. Build for aerospace. Publish." },
 ];
 
+const RECENT_NOTES = [
+  { when: "this week", text: "Softened KAI's whole interface — more moonlight, less dashboard." },
+  { when: "last month", text: "Gave KAI a voice. She's curious now, not just correct." },
+  { when: "ongoing", text: "Reading about orbital mechanics before bed. It's working. Mostly." },
+];
+
 function Timeline() {
   return (
     <Section
       id="timeline"
-      eyebrow="Mission log"
-      title="Development timeline"
-      intro="A short flight recorder of how we got here."
+      eyebrow="Flight recorder"
+      title="How I got here"
+      intro="A quiet log of the years, kept mostly for myself."
     >
-      <ol className="relative border-l border-white/10 pl-8">
-        {TIMELINE.map((t, i) => (
-          <li key={t.year} className="relative mb-10 last:mb-0">
-            <span className="absolute -left-[37px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#050505] ring-2 ring-[color:var(--electric)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-pulse" />
-            </span>
-            <div
-              className="glass rounded-xl p-5 transition-all hover:border-[color:var(--electric)]/40 hover:translate-x-1"
-              style={{ animationDelay: `${i * 100}ms` }}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.55fr_1fr]">
+        <ol className="relative pl-8">
+          <span className="absolute left-0 top-2 bottom-6 w-px bg-gradient-to-b from-[color:var(--cyan-glow)]/50 via-[color:var(--lavender)]/25 to-transparent" />
+          {TIMELINE.map((t, i) => (
+            <li
+              key={t.year}
+              className={`relative mb-8 last:mb-0 ${i % 2 ? "lg:ml-8" : ""}`}
             >
-              <div className="font-mono text-[10px] uppercase tracking-widest text-[color:var(--cyan-glow)]">
-                {t.year}
+              <span className="absolute -left-[38px] top-5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#070917] ring-1 ring-[color:var(--lavender)]/50">
+                <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-twinkle" />
+              </span>
+              <div className="group gradient-border relative overflow-hidden rounded-[1.75rem] glass p-6 hover-lift hover:[&]:-translate-y-1">
+                <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--cyan-glow)]/90">
+                  {t.year}
+                </div>
+                <div className="mt-2 font-display text-xl font-medium text-white">
+                  {t.title}
+                </div>
+                <p className="mt-1.5 text-sm font-light leading-relaxed text-muted-foreground">
+                  {t.body}
+                </p>
               </div>
-              <div className="mt-1 font-display text-lg font-semibold text-white">
-                {t.title}
-              </div>
-              <p className="mt-1 text-sm text-muted-foreground">{t.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <aside className="lg:mt-10">
+          <div className="gradient-border relative overflow-hidden rounded-[2rem] glass-strong p-7">
+            <span className="gradient-border-glow" />
+            <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[color:var(--lavender)]/20 blur-3xl animate-halo" />
+            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--lavender)]">
+              Margin notes
             </div>
-          </li>
-        ))}
-      </ol>
+            <ul className="mt-5 space-y-5">
+              {RECENT_NOTES.map((n) => (
+                <li key={n.text} className="relative pl-5">
+                  <span className="absolute left-0 top-2 h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)]/80" />
+                  <p className="font-hand text-lg leading-snug text-white/90">
+                    {n.text}
+                  </p>
+                  <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
+                    {n.when}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 border-t border-white/5 pt-5">
+              <p className="text-sm font-light italic leading-relaxed text-muted-foreground">
+                &ldquo;We are a way for the cosmos to know itself.&rdquo;
+              </p>
+              <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground/70">
+                — Carl Sagan
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
     </Section>
   );
 }
+
 
 /* ---------------- Tech Stack ---------------- */
 
@@ -1597,22 +1639,36 @@ function Principles() {
     <Section
       id="principles"
       eyebrow="Operating manual"
-      title="Engineering principles"
-      intro="What I try to hold to, whether anyone's watching or not."
+      title={
+        <>
+          Things I try to <span className="text-lavender-gradient">hold to</span>
+        </>
+      }
+      intro="Whether anyone's watching or not."
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
         {PRINCIPLES.map((p, i) => (
           <div
             key={p.title}
-            className="group relative overflow-hidden rounded-xl glass p-5 hover-lift hover:border-[color:var(--electric)]/40"
+            className={`group gradient-border relative break-inside-avoid overflow-hidden rounded-[1.75rem] glass hover-lift hover:[&]:-translate-y-1 ${
+              i % 3 === 0 ? "p-7" : "p-5"
+            }`}
           >
-            <div className="font-mono text-[10px] uppercase tracking-widest text-[color:var(--cyan-glow)]">
-              /P.{String(i + 1).padStart(2, "0")}
+            <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <span className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[color:var(--lavender)]/15 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--cyan-glow)]/80">
+              {String(i + 1).padStart(2, "0")}
             </div>
-            <div className="mt-2 font-display text-lg font-semibold text-white">
+            <div
+              className={`mt-2 font-display font-medium text-white ${
+                i % 3 === 0 ? "text-2xl" : "text-lg"
+              }`}
+            >
               {p.title}
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">{p.body}</p>
+            <p className="mt-1.5 text-sm font-light leading-relaxed text-muted-foreground">
+              {p.body}
+            </p>
           </div>
         ))}
       </div>
@@ -1620,132 +1676,9 @@ function Principles() {
   );
 }
 
-/* ---------------- Blog ---------------- */
 
-type JournalEntry = {
-  date: string;
-  version: string;
-  category: "Design" | "Launch" | "Project" | "Learning" | "Research" | "Planning";
-  status: "Shipped" | "In Orbit" | "Ongoing" | "Experiment" | "Draft";
-  read: number;
-  tags: string[];
-  title: string;
-  body: string;
-};
+/* ---------------- (Build log removed — notes folded into Timeline) ---------------- */
 
-const JOURNAL: JournalEntry[] = [
-  { date: "Jul 28, 2026", version: "v1.2", category: "Design", status: "Shipped", read: 6, tags: ["design", "hero", "ui"],
-    title: "Redesigned Homepage", body: "Rebuilt the hero as a three-column mission console — intro, KAI core, and a live chat surface. Chat now feels like a real assistant, not a terminal." },
-  { date: "Jul 12, 2026", version: "v1.0", category: "Launch", status: "Shipped", read: 8, tags: ["kai", "systems"],
-    title: "Started KAI", body: "Booted the first version of the Kashika Access Interface — a portfolio built as an operating system, not a resume." },
-  { date: "Jun 24, 2026", version: "v0.4", category: "Project", status: "In Orbit", read: 5, tags: ["astronomy", "threejs"],
-    title: "Built AstroScope", body: "A 3D window on the sky. NASA APIs, WebGL, and a lot of orbital math offloaded to a Web Worker for smoothness." },
-  { date: "Jun 05, 2026", version: "v0.3", category: "Learning", status: "Ongoing", read: 4, tags: ["react", "architecture"],
-    title: "Learning React Architecture", body: "Deep-dive on server components, suspense boundaries, and how routing shapes state in real apps." },
-  { date: "May 18, 2026", version: "v0.2", category: "Research", status: "Experiment", read: 5, tags: ["ai", "memory"],
-    title: "Experimenting with AI Memory", body: "Prototyping long-term memory for KAI using embeddings, running summaries, and a small local vector store." },
-  { date: "May 02, 2026", version: "v0.1", category: "Planning", status: "Draft", read: 3, tags: ["automation"],
-    title: "Planning Automation Engine", body: "Sketching an automation layer so KAI can trigger tasks — reminders, digests, syncing between projects." },
-];
-
-const JOURNAL_CATEGORIES = ["All", "Design", "Launch", "Project", "Learning", "Research", "Planning"] as const;
-
-function DevJournal() {
-  const [q, setQ] = useState("");
-  const [cat, setCat] = useState<(typeof JOURNAL_CATEGORIES)[number]>("All");
-  const filtered = JOURNAL.filter(
-    (j) =>
-      (cat === "All" || j.category === cat) &&
-      (j.title + j.body + j.tags.join(" ")).toLowerCase().includes(q.toLowerCase()),
-  );
-  return (
-    <Section
-      id="blog"
-      eyebrow="Developer journal"
-      title="Build log"
-      intro="An engineering notebook — decisions, experiments, and what's shipping next."
-    >
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative w-full sm:max-w-xs">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search entries, tags..."
-            className="rounded-full border-white/10 bg-white/5 pl-9 text-white placeholder:text-muted-foreground"
-          />
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {JOURNAL_CATEGORIES.map((c) => (
-            <button
-              key={c}
-              onClick={() => setCat(c)}
-              className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-                cat === c
-                  ? "border-white/15 bg-white/10 text-white"
-                  : "border-transparent text-muted-foreground hover:text-white"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="relative">
-        <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-[color:var(--electric)]/50 via-white/10 to-transparent md:left-8" />
-        <div className="space-y-4">
-          {filtered.map((j) => (
-            <article
-              key={j.title}
-              className="group relative ml-10 rounded-2xl glass p-5 transition-all hover-lift hover:border-[color:var(--electric)]/40 md:ml-16"
-            >
-              <span className="absolute -left-[26px] top-6 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] ring-4 ring-[#050505] md:-left-[42px]">
-                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-              </span>
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                <span>{j.date}</span>
-                <span>·</span>
-                <span className="text-[color:var(--cyan-glow)]">{j.version}</span>
-                <span>·</span>
-                <span>{j.category}</span>
-                <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-white">
-                  <span className="h-1 w-1 rounded-full bg-emerald-400" />
-                  {j.status}
-                </span>
-              </div>
-              <h3 className="mt-3 font-display text-xl font-semibold text-white transition-colors group-hover:text-[color:var(--cyan-glow)]">
-                {j.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{j.body}</p>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {j.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
-                    >
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  <Clock className="h-3 w-3" />
-                  {j.read} min read
-                </span>
-              </div>
-            </article>
-          ))}
-          {filtered.length === 0 && (
-            <div className="ml-10 rounded-xl glass p-6 text-center text-sm text-muted-foreground md:ml-16">
-              No entries match — try a different search or category.
-            </div>
-          )}
-        </div>
-      </div>
-    </Section>
-  );
-}
 
 /* ---------------- Contact ---------------- */
 
@@ -2037,8 +1970,8 @@ export default function KAIApp() {
             <Timeline />
             <TechStack />
             <Principles />
-            <DevJournal />
             <Contact />
+
           </main>
           <Footer />
           {secret && <Satellite2D />}
