@@ -524,50 +524,37 @@ function HeroLeft() {
         ))}
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          className="group h-9 rounded-full bg-gradient-to-r from-[color:var(--electric)] to-[color:var(--violet-glow)] px-4 text-white shadow-[0_10px_30px_-10px_oklch(0.72_0.2_245/0.7)] hover:opacity-95"
-          asChild
+      <div className="mt-7 flex flex-wrap items-center gap-2.5">
+        <a
+          href="#chat"
+          className="btn-aurora group relative inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-medium text-white hover:[&]:-translate-y-0.5"
         >
-          <a href="#chat">
-            <MessageCircle className="mr-1 h-3.5 w-3.5" />
-            Chat with KAI
-            <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
-        </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          className="h-9 rounded-full border-white/15 bg-white/5 px-4 text-white hover:bg-white/10"
-          asChild
+          <span className="sheen group-hover:sheen-run" />
+          <MessageCircle className="h-4 w-4" />
+          Chat with KAI
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </a>
+        <a
+          href="#projects"
+          className="btn-soft group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-light text-white/90 hover:[&]:-translate-y-0.5 hover:text-white"
         >
-          <a href="#projects">
-            <Sparkles className="mr-1 h-3.5 w-3.5" /> Explore Projects
-          </a>
-        </Button>
-        <Button
-          size="sm"
-          variant="ghost"
-          className="h-9 rounded-full text-muted-foreground hover:text-white"
-          asChild
+          <Sparkles className="h-4 w-4 text-[color:var(--cyan-glow)] transition-transform group-hover:rotate-12" />
+          Explore projects
+        </a>
+        <a
+          href="https://github.com/404XKS"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-soft inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-light text-white/70 hover:[&]:-translate-y-0.5 hover:text-white"
         >
-          <a
-            href="https://github.com/404XKS"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github className="mr-1 h-3.5 w-3.5" /> GitHub
-          </a>
-        </Button>
-        <Button
-          size="sm"
-          variant="ghost"
-          className="h-9 rounded-full text-muted-foreground hover:text-white"
-          onClick={() => toast("Resume module — coming soon.")}
+          <Github className="h-4 w-4" /> GitHub
+        </a>
+        <button
+          onClick={() => toast("Resume module — still in orbit ✧")}
+          className="btn-soft inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-light text-white/70 hover:[&]:-translate-y-0.5 hover:text-white"
         >
-          <FileText className="mr-1 h-3.5 w-3.5" /> Resume
-        </Button>
+          <FileText className="h-4 w-4" /> Resume
+        </button>
       </div>
     </div>
   );
