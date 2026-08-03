@@ -1099,26 +1099,37 @@ function Mission() {
       title="Mission control"
       intro="Four coordinates that keep the ship pointed forward."
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {MISSION.map((m) => (
-          <div
-            key={m.title}
-            className="group relative overflow-hidden rounded-2xl glass p-6 hover-lift hover:[&]:-translate-y-1 hover:border-[color:var(--electric)]/40"
-          >
-            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[color:var(--electric)]/10 blur-3xl transition-opacity opacity-0 group-hover:opacity-100" />
-            <div className="flex items-start gap-4">
-              <div className="glass-strong flex h-11 w-11 items-center justify-center rounded-xl">
-                <m.icon className="h-5 w-5 text-[color:var(--cyan-glow)]" />
-              </div>
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {m.title}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {MISSION.map((m, i) => {
+          const layout = [
+            "lg:col-span-7",
+            "lg:col-span-5 lg:mt-10",
+            "lg:col-span-5 lg:-mt-4",
+            "lg:col-span-7 lg:mt-2",
+          ][i];
+          return (
+            <div
+              key={m.title}
+              className={`group gradient-border relative overflow-hidden rounded-[2rem] glass p-7 hover-lift hover:[&]:-translate-y-1 ${layout}`}
+            >
+              <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-[color:var(--lavender)]/15 blur-3xl animate-halo" />
+              <div className="relative flex items-start gap-5">
+                <div className="glass-strong flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+                  <m.icon className="h-5 w-5 text-[color:var(--cyan-glow)]" />
                 </div>
-                <p className="mt-2 text-lg text-white">{m.body}</p>
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--lavender)]">
+                    {m.title}
+                  </div>
+                  <p className="mt-2.5 text-lg font-light leading-relaxed text-white/90">
+                    {m.body}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </Section>
   );
