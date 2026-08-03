@@ -450,19 +450,22 @@ function Hero() {
       className="relative isolate flex min-h-dvh items-center overflow-hidden pt-24"
     >
       <ParallaxAurora />
+      <LightRays />
+      <Constellations />
       <StarField />
       <Particles />
+      <ShootingStars />
 
-      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-6 pb-16 lg:grid-cols-[1.05fr_0.9fr_1fr] lg:items-center">
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-6 pb-16 lg:grid-cols-[1.02fr_0.82fr_1.06fr] lg:items-center">
         <HeroLeft />
         <KaiCore />
-        <div id="chat" className="scroll-mt-24">
+        <div id="chat" className="scroll-mt-24 lg:-mt-6">
           <ChatKAI />
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-        scroll ↓ to enter interface
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-hand text-base text-white/50">
+        scroll ↓ there&apos;s more down here
       </div>
     </section>
   );
