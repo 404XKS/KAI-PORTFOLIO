@@ -1295,9 +1295,24 @@ function Projects() {
       title="Projects"
       intro="Software I've launched, most of them still running quietly somewhere."
     >
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((p) => (
-          <ProjectCard key={p.id} project={p} onOpen={() => setOpen(p)} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+        {PROJECTS.map((p, i) => (
+          <div
+            key={p.id}
+            className={
+              i === 0
+                ? "lg:col-span-4"
+                : i === 1
+                  ? "lg:col-span-2"
+                  : i === 2
+                    ? "lg:col-span-2 lg:mt-6"
+                    : i === 3
+                      ? "lg:col-span-2 lg:-mt-2"
+                      : "lg:col-span-2 lg:mt-4"
+            }
+          >
+            <ProjectCard project={p} onOpen={() => setOpen(p)} />
+          </div>
         ))}
       </div>
       <ProjectDialog project={open} onClose={() => setOpen(null)} />
