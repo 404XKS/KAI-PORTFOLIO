@@ -228,6 +228,123 @@ function Particles() {
   );
 }
 
+function ShootingStars() {
+  const stars = useMemo(
+    () =>
+      Array.from({ length: 4 }).map((_, i) => ({
+        top: 5 + Math.random() * 45,
+        left: 55 + Math.random() * 40,
+        delay: i * 5 + Math.random() * 3,
+        len: 90 + Math.random() * 70,
+      })),
+    [],
+  );
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {stars.map((s, i) => (
+        <span
+          key={i}
+          className="absolute h-px animate-shooting-star"
+          style={{
+            top: `${s.top}%`,
+            left: `${s.left}%`,
+            width: `${s.len}px`,
+            animationDelay: `${s.delay}s`,
+            background:
+              "linear-gradient(90deg, transparent, oklch(0.93 0.03 280 / 0.9), transparent)",
+            filter: "drop-shadow(0 0 6px oklch(0.85 0.11 208 / 0.8))",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+const CONSTELLATIONS = [
+  [
+    [8, 22],
+    [14, 31],
+    [21, 26],
+    [27, 38],
+    [19, 44],
+  ],
+  [
+    [74, 14],
+    [82, 21],
+    [88, 15],
+    [92, 27],
+  ],
+  [
+    [63, 74],
+    [70, 82],
+    [79, 77],
+    [86, 88],
+  ],
+];
+
+function Constellations() {
+  return (
+    <svg
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="constline" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="oklch(0.85 0.11 208)" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="oklch(0.82 0.09 295)" stopOpacity="0.25" />
+        </linearGradient>
+      </defs>
+      {CONSTELLATIONS.map((group, gi) => (
+        <g key={gi} className="animate-drift" style={{ animationDelay: `${gi * 3}s` }}>
+          <polyline
+            points={group.map(([x, y]) => `${x},${y}`).join(" ")}
+            fill="none"
+            stroke="url(#constline)"
+            strokeWidth="0.12"
+            vectorEffect="non-scaling-stroke"
+          />
+          {group.map(([x, y], pi) => (
+            <circle
+              key={pi}
+              cx={x}
+              cy={y}
+              r="0.32"
+              fill="oklch(0.95 0.02 280)"
+              className="animate-twinkle"
+              style={{ animationDelay: `${(gi + pi) * 0.6}s` }}
+            />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function LightRays() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {[12, 30, 68, 86].map((left, i) => (
+        <span
+          key={left}
+          className="absolute -top-1/3 h-[160%] animate-ray"
+          style={{
+            left: `${left}%`,
+            width: `${70 + i * 26}px`,
+            animationDelay: `${i * 2.5}s`,
+            background:
+              i % 2
+                ? "linear-gradient(180deg, oklch(0.82 0.09 295 / 0.16), transparent 70%)"
+                : "linear-gradient(180deg, oklch(0.85 0.11 208 / 0.14), transparent 70%)",
+            filter: "blur(26px)",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function ParallaxAurora() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -246,8 +363,9 @@ function ParallaxAurora() {
         ref={ref}
         className="absolute inset-[-10%] bg-aurora animate-aurora opacity-70 transition-transform duration-500"
       />
-      <div className="absolute inset-0 bg-grid opacity-40" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505]" />
+      <div className="absolute inset-[-20%] bg-nebula opacity-60 animate-drift" />
+      <div className="absolute inset-0 bg-grid opacity-25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#070917]" />
     </div>
   );
 }
@@ -332,19 +450,22 @@ function Hero() {
       className="relative isolate flex min-h-dvh items-center overflow-hidden pt-24"
     >
       <ParallaxAurora />
+      <LightRays />
+      <Constellations />
       <StarField />
       <Particles />
+      <ShootingStars />
 
-      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-6 pb-16 lg:grid-cols-[1.05fr_0.9fr_1fr] lg:items-center">
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-6 pb-16 lg:grid-cols-[1.02fr_0.82fr_1.06fr] lg:items-center">
         <HeroLeft />
         <KaiCore />
-        <div id="chat" className="scroll-mt-24">
+        <div id="chat" className="scroll-mt-24 lg:-mt-6">
           <ChatKAI />
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-        scroll ↓ to enter interface
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-hand text-base text-white/50">
+        scroll ↓ there&apos;s more down here
       </div>
     </section>
   );
@@ -406,50 +527,37 @@ function HeroLeft() {
         ))}
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          className="group h-9 rounded-full bg-gradient-to-r from-[color:var(--electric)] to-[color:var(--violet-glow)] px-4 text-white shadow-[0_10px_30px_-10px_oklch(0.72_0.2_245/0.7)] hover:opacity-95"
-          asChild
+      <div className="mt-7 flex flex-wrap items-center gap-2.5">
+        <a
+          href="#chat"
+          className="btn-aurora group relative inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-medium text-white hover:[&]:-translate-y-0.5"
         >
-          <a href="#chat">
-            <MessageCircle className="mr-1 h-3.5 w-3.5" />
-            Chat with KAI
-            <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
-        </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          className="h-9 rounded-full border-white/15 bg-white/5 px-4 text-white hover:bg-white/10"
-          asChild
+          <span className="sheen group-hover:sheen-run" />
+          <MessageCircle className="h-4 w-4" />
+          Chat with KAI
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </a>
+        <a
+          href="#projects"
+          className="btn-soft group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-light text-white/90 hover:[&]:-translate-y-0.5 hover:text-white"
         >
-          <a href="#projects">
-            <Sparkles className="mr-1 h-3.5 w-3.5" /> Explore Projects
-          </a>
-        </Button>
-        <Button
-          size="sm"
-          variant="ghost"
-          className="h-9 rounded-full text-muted-foreground hover:text-white"
-          asChild
+          <Sparkles className="h-4 w-4 text-[color:var(--cyan-glow)] transition-transform group-hover:rotate-12" />
+          Explore projects
+        </a>
+        <a
+          href="https://github.com/404XKS"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-soft inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-light text-white/70 hover:[&]:-translate-y-0.5 hover:text-white"
         >
-          <a
-            href="https://github.com/404XKS"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github className="mr-1 h-3.5 w-3.5" /> GitHub
-          </a>
-        </Button>
-        <Button
-          size="sm"
-          variant="ghost"
-          className="h-9 rounded-full text-muted-foreground hover:text-white"
-          onClick={() => toast("Resume module — coming soon.")}
+          <Github className="h-4 w-4" /> GitHub
+        </a>
+        <button
+          onClick={() => toast("Resume module — still in orbit ✧")}
+          className="btn-soft inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-light text-white/70 hover:[&]:-translate-y-0.5 hover:text-white"
         >
-          <FileText className="mr-1 h-3.5 w-3.5" /> Resume
-        </Button>
+          <FileText className="h-4 w-4" /> Resume
+        </button>
       </div>
     </div>
   );
@@ -532,39 +640,41 @@ type ChatMsg = { id: string; role: "user" | "kai"; text: string; time: number };
 const KAI_GREETING: ChatMsg = {
   id: "greet",
   role: "kai",
-  text: "Hi 👋 I'm **KAI**, Kashika Access Interface. Ask me about projects, skills, the learning journey, the tech stack, or what's next.",
+  text: "Hi, I'm **KAI** ✧ Kashika built me to be her interface to the world. I know her projects, her late-night ideas, and roughly how much coffee went into each one. What would you like to know?",
   time: Date.now(),
 };
 
 const SUGGESTED_PROMPTS = [
-  "Tell me about your projects",
-  "Show me your tech stack",
-  "What are you learning?",
-  "Why did you build KAI?",
-  "What's next?",
+  "What has she been building?",
+  "What's she into lately?",
+  "Tell me something about her",
+  "Why does KAI exist?",
+  "Where's she headed next?",
 ];
 
 // Swap this for a real API call (OpenAI / Gemini / Lovable AI Gateway) later.
 async function generateKaiReply(input: string): Promise<string> {
   const q = input.toLowerCase();
   await new Promise((r) => setTimeout(r, 700 + Math.random() * 700));
-  if (q.includes("project"))
-    return "I'm currently running **AstroScope** (astronomy viewer), **Focusly** (adaptive pomodoro), **Atlas** (AI moodboard), **Gravity Sandbox** (N-body sim) and **KAI** — the interface you're using right now. Scroll to /projects to open any of them.";
+  if (q.includes("project") || q.includes("building") || q.includes("built"))
+    return "Oh, plenty ✧ **AstroScope** for stargazing, **Focusly** for the days focus refuses to show up, **Atlas** for messy creative ideas, **Gravity Sandbox** because orbits are beautiful, and **me** — KAI. Scroll down to Projects and I'll open any of them for you.";
   if (q.includes("stack") || q.includes("tech"))
-    return "**Frontend:** React, TypeScript, Tailwind v4, TanStack Start. **Backend:** Node, SQLite, edge functions. **AI:** LLM APIs, embeddings, prompt orchestration. **Tools:** Vite, Git, Figma.";
-  if (q.includes("learn"))
-    return "Right now: deep learning fundamentals, systems design, and orbital mechanics. On the side — refining taste for design systems and DX.";
-  if ((q.includes("why") || q.includes("build")) && q.includes("kai"))
-    return "Most portfolios feel like resumes. I wanted mine to feel like a **product** — a bootable, keyboard-driven OS that shows how I think, not just what I've done.";
-  if (q.includes("next") || q.includes("future") || q.includes("goal"))
-    return "Contributing to open-source AI, publishing writing on space + software, and prototyping tools a student in 2030 might actually use.";
+    return "She's happiest in **React, TypeScript and Tailwind**, with **TanStack Start** holding it together. Backend is Node + SQLite + edge functions, and the AI side is LLM APIs, embeddings and a lot of prompt tinkering. Figma for daydreaming first.";
+  if (q.includes("learn") || q.includes("into lately") || q.includes("lately"))
+    return "Right now: deep learning fundamentals, systems design, and orbital mechanics — usually in that order, usually past midnight. She also reads about design systems for fun, which I find endearing.";
+  if ((q.includes("why") || q.includes("exist") || q.includes("build")) && q.includes("kai"))
+    return "Because a résumé felt too flat for someone who thinks in systems. She wanted a place that behaves like a **product** — something you can talk to, boot up, and wander through. So she made me.";
+  if (q.includes("next") || q.includes("future") || q.includes("goal") || q.includes("headed"))
+    return "Open-source AI contributions, writing about space and software, and prototyping tools a student in 2030 might actually reach for. Ambitious? A little. She's fine with that.";
   if (q.includes("skill") || q.includes("good at"))
-    return "Frontend engineering, AI/LLM integration, TypeScript, systems thinking, and turning fuzzy ideas into shippable interfaces.";
+    return "Frontend engineering, AI integration, TypeScript, and the rare talent of turning a vague 2am idea into something that ships.";
+  if (q.includes("something about her") || q.includes("about her") || q.includes("who"))
+    return "She's a Class 12 student who names her projects after stars and keeps a notebook of ideas she hasn't built yet. Curious, stubborn in the useful way, and quietly precise about details.";
   if (q.includes("contact") || q.includes("reach") || q.includes("email"))
-    return "Best channels: **GitHub** → 404XKS · **Discord** → poizonivy0441 · **Instagram** → kash.ikaxoxo.";
+    return "Easiest ways to find her: **GitHub** → 404XKS · **Discord** → poizonivy0441 · **Instagram** → kash.ikaxoxo. She replies, eventually ✧";
   if (q.match(/^(hi|hey|hello|yo)/))
-    return "Hey! I'm KAI. Ask me anything about Kashika — I'll route you to the right module.";
-  return "Interesting one. I'm still expanding my memory — for now try asking about **projects**, **tech stack**, **what I'm learning**, or **what's next**.";
+    return "Hey there ✧ Lovely of you to stop by. Ask me anything about Kashika — I'll point you to the right corner of this place.";
+  return "Ooh, that's a new one — my memory's still growing. For now I'm best at **her projects**, **the tech stack**, **what she's learning**, or **what's coming next**.";
 }
 
 function ChatKAI() {
@@ -754,31 +864,42 @@ const HOME_CARDS: {
 ];
 
 function HomeCards() {
+  const spans = [
+    "sm:col-span-4 lg:col-span-5",
+    "sm:col-span-4 lg:col-span-4 lg:mt-6",
+    "sm:col-span-4 lg:col-span-3 lg:mt-2",
+    "sm:col-span-4 lg:col-span-4",
+    "sm:col-span-4 lg:col-span-3 lg:mt-6",
+    "sm:col-span-4 lg:col-span-5 lg:mt-1",
+  ];
   return (
-    <section className="relative mx-auto max-w-6xl px-6 pb-20">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        {HOME_CARDS.map((c) => {
+    <section className="relative mx-auto max-w-6xl px-6 pb-24">
+      <p className="mb-6 font-hand text-xl text-white/70">
+        a few things running right now ✧
+      </p>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-8 lg:grid-cols-12">
+        {HOME_CARDS.map((c, i) => {
           const inner = (
             <>
-              <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[color:var(--electric)]/15 opacity-0 blur-2xl transition-opacity group-hover:opacity-100" />
-              <div className="flex items-start justify-between">
-                <div className="glass-strong flex h-8 w-8 items-center justify-center rounded-lg">
+              <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[color:var(--lavender)]/15 blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="relative flex items-start justify-between">
+                <div className="glass-strong flex h-9 w-9 items-center justify-center rounded-xl">
                   <c.icon className="h-4 w-4 text-[color:var(--cyan-glow)]" />
                 </div>
                 {c.href && (
                   <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:text-white" />
                 )}
               </div>
-              <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              <div className="relative mt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--lavender)]/90">
                 {c.label}
               </div>
-              <div className="mt-1 font-display text-base font-semibold text-white">
+              <div className="relative mt-1.5 font-display text-lg font-medium text-white">
                 {c.value}
               </div>
             </>
           );
-          const className =
-            "group relative overflow-hidden rounded-2xl glass p-4 transition-all hover-lift hover:border-[color:var(--electric)]/40 hover:shadow-[0_20px_50px_-20px_oklch(0.72_0.2_245/0.45)]";
+          const className = `group gradient-border relative overflow-hidden rounded-[1.75rem] glass p-5 transition-all hover-lift hover:[&]:-translate-y-1 ${spans[i]}`;
           return c.href ? (
             <a key={c.label} href={c.href} className={className}>
               {inner}
@@ -981,26 +1102,37 @@ function Mission() {
       title="Mission control"
       intro="Four coordinates that keep the ship pointed forward."
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {MISSION.map((m) => (
-          <div
-            key={m.title}
-            className="group relative overflow-hidden rounded-2xl glass p-6 hover-lift hover:[&]:-translate-y-1 hover:border-[color:var(--electric)]/40"
-          >
-            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[color:var(--electric)]/10 blur-3xl transition-opacity opacity-0 group-hover:opacity-100" />
-            <div className="flex items-start gap-4">
-              <div className="glass-strong flex h-11 w-11 items-center justify-center rounded-xl">
-                <m.icon className="h-5 w-5 text-[color:var(--cyan-glow)]" />
-              </div>
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {m.title}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {MISSION.map((m, i) => {
+          const layout = [
+            "lg:col-span-7",
+            "lg:col-span-5 lg:mt-10",
+            "lg:col-span-5 lg:-mt-4",
+            "lg:col-span-7 lg:mt-2",
+          ][i];
+          return (
+            <div
+              key={m.title}
+              className={`group gradient-border relative overflow-hidden rounded-[2rem] glass p-7 hover-lift hover:[&]:-translate-y-1 ${layout}`}
+            >
+              <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-[color:var(--lavender)]/15 blur-3xl animate-halo" />
+              <div className="relative flex items-start gap-5">
+                <div className="glass-strong flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+                  <m.icon className="h-5 w-5 text-[color:var(--cyan-glow)]" />
                 </div>
-                <p className="mt-2 text-lg text-white">{m.body}</p>
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--lavender)]">
+                    {m.title}
+                  </div>
+                  <p className="mt-2.5 text-lg font-light leading-relaxed text-white/90">
+                    {m.body}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </Section>
   );
@@ -1177,9 +1309,24 @@ function Projects() {
       title="Projects"
       intro="Software I've launched, most of them still running quietly somewhere."
     >
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((p) => (
-          <ProjectCard key={p.id} project={p} onOpen={() => setOpen(p)} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+        {PROJECTS.map((p, i) => (
+          <div
+            key={p.id}
+            className={
+              i === 0
+                ? "lg:col-span-4"
+                : i === 1
+                  ? "lg:col-span-2"
+                  : i === 2
+                    ? "lg:col-span-2 lg:mt-6"
+                    : i === 3
+                      ? "lg:col-span-2 lg:-mt-2"
+                      : "lg:col-span-2 lg:mt-4"
+            }
+          >
+            <ProjectCard project={p} onOpen={() => setOpen(p)} />
+          </div>
         ))}
       </div>
       <ProjectDialog project={open} onClose={() => setOpen(null)} />
