@@ -650,39 +650,41 @@ type ChatMsg = { id: string; role: "user" | "kai"; text: string; time: number };
 const KAI_GREETING: ChatMsg = {
   id: "greet",
   role: "kai",
-  text: "Hi 👋 I'm **KAI**, Kashika Access Interface. Ask me about projects, skills, the learning journey, the tech stack, or what's next.",
+  text: "Hi, I'm **KAI** ✧ Kashika built me to be her interface to the world. I know her projects, her late-night ideas, and roughly how much coffee went into each one. What would you like to know?",
   time: Date.now(),
 };
 
 const SUGGESTED_PROMPTS = [
-  "Tell me about your projects",
-  "Show me your tech stack",
-  "What are you learning?",
-  "Why did you build KAI?",
-  "What's next?",
+  "What has she been building?",
+  "What's she into lately?",
+  "Tell me something about her",
+  "Why does KAI exist?",
+  "Where's she headed next?",
 ];
 
 // Swap this for a real API call (OpenAI / Gemini / Lovable AI Gateway) later.
 async function generateKaiReply(input: string): Promise<string> {
   const q = input.toLowerCase();
   await new Promise((r) => setTimeout(r, 700 + Math.random() * 700));
-  if (q.includes("project"))
-    return "I'm currently running **AstroScope** (astronomy viewer), **Focusly** (adaptive pomodoro), **Atlas** (AI moodboard), **Gravity Sandbox** (N-body sim) and **KAI** — the interface you're using right now. Scroll to /projects to open any of them.";
+  if (q.includes("project") || q.includes("building") || q.includes("built"))
+    return "Oh, plenty ✧ **AstroScope** for stargazing, **Focusly** for the days focus refuses to show up, **Atlas** for messy creative ideas, **Gravity Sandbox** because orbits are beautiful, and **me** — KAI. Scroll down to Projects and I'll open any of them for you.";
   if (q.includes("stack") || q.includes("tech"))
-    return "**Frontend:** React, TypeScript, Tailwind v4, TanStack Start. **Backend:** Node, SQLite, edge functions. **AI:** LLM APIs, embeddings, prompt orchestration. **Tools:** Vite, Git, Figma.";
-  if (q.includes("learn"))
-    return "Right now: deep learning fundamentals, systems design, and orbital mechanics. On the side — refining taste for design systems and DX.";
-  if ((q.includes("why") || q.includes("build")) && q.includes("kai"))
-    return "Most portfolios feel like resumes. I wanted mine to feel like a **product** — a bootable, keyboard-driven OS that shows how I think, not just what I've done.";
-  if (q.includes("next") || q.includes("future") || q.includes("goal"))
-    return "Contributing to open-source AI, publishing writing on space + software, and prototyping tools a student in 2030 might actually use.";
+    return "She's happiest in **React, TypeScript and Tailwind**, with **TanStack Start** holding it together. Backend is Node + SQLite + edge functions, and the AI side is LLM APIs, embeddings and a lot of prompt tinkering. Figma for daydreaming first.";
+  if (q.includes("learn") || q.includes("into lately") || q.includes("lately"))
+    return "Right now: deep learning fundamentals, systems design, and orbital mechanics — usually in that order, usually past midnight. She also reads about design systems for fun, which I find endearing.";
+  if ((q.includes("why") || q.includes("exist") || q.includes("build")) && q.includes("kai"))
+    return "Because a résumé felt too flat for someone who thinks in systems. She wanted a place that behaves like a **product** — something you can talk to, boot up, and wander through. So she made me.";
+  if (q.includes("next") || q.includes("future") || q.includes("goal") || q.includes("headed"))
+    return "Open-source AI contributions, writing about space and software, and prototyping tools a student in 2030 might actually reach for. Ambitious? A little. She's fine with that.";
   if (q.includes("skill") || q.includes("good at"))
-    return "Frontend engineering, AI/LLM integration, TypeScript, systems thinking, and turning fuzzy ideas into shippable interfaces.";
+    return "Frontend engineering, AI integration, TypeScript, and the rare talent of turning a vague 2am idea into something that ships.";
+  if (q.includes("something about her") || q.includes("about her") || q.includes("who"))
+    return "She's a Class 12 student who names her projects after stars and keeps a notebook of ideas she hasn't built yet. Curious, stubborn in the useful way, and quietly precise about details.";
   if (q.includes("contact") || q.includes("reach") || q.includes("email"))
-    return "Best channels: **GitHub** → 404XKS · **Discord** → poizonivy0441 · **Instagram** → kash.ikaxoxo.";
+    return "Easiest ways to find her: **GitHub** → 404XKS · **Discord** → poizonivy0441 · **Instagram** → kash.ikaxoxo. She replies, eventually ✧";
   if (q.match(/^(hi|hey|hello|yo)/))
-    return "Hey! I'm KAI. Ask me anything about Kashika — I'll route you to the right module.";
-  return "Interesting one. I'm still expanding my memory — for now try asking about **projects**, **tech stack**, **what I'm learning**, or **what's next**.";
+    return "Hey there ✧ Lovely of you to stop by. Ask me anything about Kashika — I'll point you to the right corner of this place.";
+  return "Ooh, that's a new one — my memory's still growing. For now I'm best at **her projects**, **the tech stack**, **what she's learning**, or **what's coming next**.";
 }
 
 function ChatKAI() {
