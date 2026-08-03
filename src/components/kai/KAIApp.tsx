@@ -228,6 +228,123 @@ function Particles() {
   );
 }
 
+function ShootingStars() {
+  const stars = useMemo(
+    () =>
+      Array.from({ length: 4 }).map((_, i) => ({
+        top: 5 + Math.random() * 45,
+        left: 55 + Math.random() * 40,
+        delay: i * 5 + Math.random() * 3,
+        len: 90 + Math.random() * 70,
+      })),
+    [],
+  );
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {stars.map((s, i) => (
+        <span
+          key={i}
+          className="absolute h-px animate-shooting-star"
+          style={{
+            top: `${s.top}%`,
+            left: `${s.left}%`,
+            width: `${s.len}px`,
+            animationDelay: `${s.delay}s`,
+            background:
+              "linear-gradient(90deg, transparent, oklch(0.93 0.03 280 / 0.9), transparent)",
+            filter: "drop-shadow(0 0 6px oklch(0.85 0.11 208 / 0.8))",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+const CONSTELLATIONS = [
+  [
+    [8, 22],
+    [14, 31],
+    [21, 26],
+    [27, 38],
+    [19, 44],
+  ],
+  [
+    [74, 14],
+    [82, 21],
+    [88, 15],
+    [92, 27],
+  ],
+  [
+    [63, 74],
+    [70, 82],
+    [79, 77],
+    [86, 88],
+  ],
+];
+
+function Constellations() {
+  return (
+    <svg
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="constline" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="oklch(0.85 0.11 208)" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="oklch(0.82 0.09 295)" stopOpacity="0.25" />
+        </linearGradient>
+      </defs>
+      {CONSTELLATIONS.map((group, gi) => (
+        <g key={gi} className="animate-drift" style={{ animationDelay: `${gi * 3}s` }}>
+          <polyline
+            points={group.map(([x, y]) => `${x},${y}`).join(" ")}
+            fill="none"
+            stroke="url(#constline)"
+            strokeWidth="0.12"
+            vectorEffect="non-scaling-stroke"
+          />
+          {group.map(([x, y], pi) => (
+            <circle
+              key={pi}
+              cx={x}
+              cy={y}
+              r="0.32"
+              fill="oklch(0.95 0.02 280)"
+              className="animate-twinkle"
+              style={{ animationDelay: `${(gi + pi) * 0.6}s` }}
+            />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function LightRays() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {[12, 30, 68, 86].map((left, i) => (
+        <span
+          key={left}
+          className="absolute -top-1/3 h-[160%] animate-ray"
+          style={{
+            left: `${left}%`,
+            width: `${70 + i * 26}px`,
+            animationDelay: `${i * 2.5}s`,
+            background:
+              i % 2
+                ? "linear-gradient(180deg, oklch(0.82 0.09 295 / 0.16), transparent 70%)"
+                : "linear-gradient(180deg, oklch(0.85 0.11 208 / 0.14), transparent 70%)",
+            filter: "blur(26px)",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function ParallaxAurora() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -246,8 +363,9 @@ function ParallaxAurora() {
         ref={ref}
         className="absolute inset-[-10%] bg-aurora animate-aurora opacity-70 transition-transform duration-500"
       />
-      <div className="absolute inset-0 bg-grid opacity-40" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505]" />
+      <div className="absolute inset-[-20%] bg-nebula opacity-60 animate-drift" />
+      <div className="absolute inset-0 bg-grid opacity-25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#070917]" />
     </div>
   );
 }
