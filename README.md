@@ -7,17 +7,6 @@
 </p>
 
 ---
-
-## 🌌 About KAI
-
-KAI (**Kashika Access Interface**) is more than a portfolio.
-
-It's my corner of the internet where I document projects, experiment with new technologies, and share the things I'm passionate about. Every repository, simulator, and experiment represents another step in my journey as a developer.
-
-From AI-powered applications to interactive STEM simulations, KAI is constantly evolving as I learn, build, and grow.
-
----
-
 ## 🛠 Tech Stack
 
 ### Languages
@@ -66,18 +55,6 @@ kai/
 ```
 
 ---
-
-## 🌟 Featured Projects
-
-- 🤖 **KAI** — Personal AI-powered portfolio
-- 🌌 **Atlas** — AI-assisted moodboard for students
-- 🍅 **Focusly** — Productivity & Pomodoro companion
-- 🌍 **Gravity Sandbox** — Interactive Newtonian physics simulator
-- ⚡ **ElectroLab** — Virtual electrostatics laboratory
-- 🔭 **AstroScope** — Astronomy learning experience
-
----
-
 ## 🚀 Running Locally
 
 Clone the repository
