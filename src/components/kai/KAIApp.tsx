@@ -37,6 +37,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
+import kashikaProfile from "@/assets/kashika-profile.jpg.asset.json";
 
 /* ---------------- Boot Sequence ---------------- */
 
@@ -953,45 +954,36 @@ function Section({
 
 /* ---------------- About ---------------- */
 
-function GeometricAvatar() {
+function ProfilePhoto() {
   return (
     <div className="relative aspect-square w-full max-w-sm">
       <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[color:var(--electric)]/30 via-transparent to-[color:var(--violet-glow)]/30 blur-2xl" />
-      <svg viewBox="0 0 200 200" className="relative h-full w-full">
+      <div className="absolute inset-4 rounded-full overflow-hidden border border-white/10 shadow-2xl">
+        <img
+          src={kashikaProfile.url}
+          alt="Kashika"
+          className="h-full w-full object-cover"
+        />
+      </div>
+      {/* orbital ring */}
+      <svg viewBox="0 0 200 200" className="pointer-events-none absolute inset-0 h-full w-full animate-rotate-slow">
         <defs>
-          <linearGradient id="av" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="profile-ring" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="oklch(0.82 0.16 205)" />
             <stop offset="0.5" stopColor="oklch(0.72 0.2 245)" />
             <stop offset="1" stopColor="oklch(0.68 0.22 300)" />
           </linearGradient>
         </defs>
-        <g className="animate-rotate-slow" style={{ transformOrigin: "100px 100px" }}>
-          <polygon
-            points="100,20 170,60 170,140 100,180 30,140 30,60"
-            fill="none"
-            stroke="url(#av)"
-            strokeWidth="1.5"
-            opacity="0.5"
-          />
-        </g>
-        <g
-          className="animate-rotate-slow"
-          style={{ transformOrigin: "100px 100px", animationDuration: "24s", animationDirection: "reverse" }}
-        >
-          <polygon
-            points="100,40 150,70 150,130 100,160 50,130 50,70"
-            fill="none"
-            stroke="url(#av)"
-            strokeWidth="1.5"
-            opacity="0.7"
-          />
-        </g>
-        <polygon
-          points="100,60 130,80 130,120 100,140 70,120 70,80"
-          fill="url(#av)"
-          opacity="0.9"
+        <circle
+          cx="100"
+          cy="100"
+          r="96"
+          fill="none"
+          stroke="url(#profile-ring)"
+          strokeWidth="1.5"
+          opacity="0.6"
+          strokeDasharray="12 6"
         />
-        <circle cx="100" cy="100" r="6" fill="white" />
       </svg>
       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full glass px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
         entity :: kashika
@@ -1022,7 +1014,7 @@ function About() {
     >
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div className="flex justify-center lg:justify-start">
-          <GeometricAvatar />
+          <ProfilePhoto />
         </div>
         <div className="space-y-6">
           <div className="flex flex-wrap gap-2">
