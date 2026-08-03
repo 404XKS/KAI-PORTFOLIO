@@ -1014,7 +1014,7 @@ function About() {
     >
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div className="flex justify-center lg:justify-start">
-          <GeometricAvatar />
+          <ProfilePhoto />
         </div>
         <div className="space-y-6">
           <div className="flex flex-wrap gap-2">
