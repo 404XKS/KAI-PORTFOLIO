@@ -872,31 +872,42 @@ const HOME_CARDS: {
 ];
 
 function HomeCards() {
+  const spans = [
+    "sm:col-span-4 lg:col-span-5",
+    "sm:col-span-4 lg:col-span-4 lg:mt-6",
+    "sm:col-span-4 lg:col-span-3 lg:mt-2",
+    "sm:col-span-4 lg:col-span-4",
+    "sm:col-span-4 lg:col-span-3 lg:mt-6",
+    "sm:col-span-4 lg:col-span-5 lg:mt-1",
+  ];
   return (
-    <section className="relative mx-auto max-w-6xl px-6 pb-20">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        {HOME_CARDS.map((c) => {
+    <section className="relative mx-auto max-w-6xl px-6 pb-24">
+      <p className="mb-6 font-hand text-xl text-white/70">
+        a few things running right now ✧
+      </p>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-8 lg:grid-cols-12">
+        {HOME_CARDS.map((c, i) => {
           const inner = (
             <>
-              <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[color:var(--electric)]/15 opacity-0 blur-2xl transition-opacity group-hover:opacity-100" />
-              <div className="flex items-start justify-between">
-                <div className="glass-strong flex h-8 w-8 items-center justify-center rounded-lg">
+              <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[color:var(--lavender)]/15 blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="relative flex items-start justify-between">
+                <div className="glass-strong flex h-9 w-9 items-center justify-center rounded-xl">
                   <c.icon className="h-4 w-4 text-[color:var(--cyan-glow)]" />
                 </div>
                 {c.href && (
                   <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:text-white" />
                 )}
               </div>
-              <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              <div className="relative mt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--lavender)]/90">
                 {c.label}
               </div>
-              <div className="mt-1 font-display text-base font-semibold text-white">
+              <div className="relative mt-1.5 font-display text-lg font-medium text-white">
                 {c.value}
               </div>
             </>
           );
-          const className =
-            "group relative overflow-hidden rounded-2xl glass p-4 transition-all hover-lift hover:border-[color:var(--electric)]/40 hover:shadow-[0_20px_50px_-20px_oklch(0.72_0.2_245/0.45)]";
+          const className = `group gradient-border relative overflow-hidden rounded-[1.75rem] glass p-5 transition-all hover-lift hover:[&]:-translate-y-1 ${spans[i]}`;
           return c.href ? (
             <a key={c.label} href={c.href} className={className}>
               {inner}
