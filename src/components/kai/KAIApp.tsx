@@ -1559,11 +1559,6 @@ const TIMELINE = [
   { year: "2026+", title: "Future goals", body: "Contribute to open-source AI. Build for aerospace. Publish." },
 ];
 
-const RECENT_NOTES = [
-  { when: "this week", text: "Softened KAI's whole interface — more moonlight, less dashboard." },
-  { when: "last month", text: "Gave KAI a voice. She's curious now, not just correct." },
-  { when: "ongoing", text: "Reading about orbital mechanics before bed. It's working. Mostly." },
-];
 
 function Timeline() {
   return (
