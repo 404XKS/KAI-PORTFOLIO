@@ -1568,7 +1568,7 @@ function Timeline() {
       title="How I got here"
       intro="A quiet log of the years, kept mostly for myself."
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.55fr_1fr]">
+      <div className="max-w-3xl">
         <ol className="relative pl-8">
           <span className="absolute left-0 top-2 bottom-6 w-px bg-gradient-to-b from-[color:var(--cyan-glow)]/50 via-[color:var(--lavender)]/25 to-transparent" />
           {TIMELINE.map((t, i) => (
