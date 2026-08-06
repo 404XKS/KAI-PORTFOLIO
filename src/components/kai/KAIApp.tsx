@@ -960,7 +960,7 @@ function ProfilePhoto() {
       <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[color:var(--electric)]/30 via-transparent to-[color:var(--violet-glow)]/30 blur-2xl" />
       <div className="absolute inset-4 rounded-full overflow-hidden border border-white/10 shadow-2xl">
         <img
-          src={kashikaProfile.url}
+          src={kashikaProfile}
           alt="Kashika"
           className="h-full w-full object-cover"
         />
