@@ -1559,11 +1559,6 @@ const TIMELINE = [
   { year: "2026+", title: "Future goals", body: "Contribute to open-source AI. Build for aerospace. Publish." },
 ];
 
-const RECENT_NOTES = [
-  { when: "this week", text: "Softened KAI's whole interface — more moonlight, less dashboard." },
-  { when: "last month", text: "Gave KAI a voice. She's curious now, not just correct." },
-  { when: "ongoing", text: "Reading about orbital mechanics before bed. It's working. Mostly." },
-];
 
 function Timeline() {
   return (
@@ -1573,7 +1568,7 @@ function Timeline() {
       title="How I got here"
       intro="A quiet log of the years, kept mostly for myself."
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.55fr_1fr]">
+      <div className="max-w-3xl">
         <ol className="relative pl-8">
           <span className="absolute left-0 top-2 bottom-6 w-px bg-gradient-to-b from-[color:var(--cyan-glow)]/50 via-[color:var(--lavender)]/25 to-transparent" />
           {TIMELINE.map((t, i) => (
@@ -1599,38 +1594,8 @@ function Timeline() {
             </li>
           ))}
         </ol>
-
-        <aside className="lg:mt-10">
-          <div className="gradient-border relative overflow-hidden rounded-[2rem] glass-strong p-7">
-            <span className="gradient-border-glow" />
-            <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[color:var(--lavender)]/20 blur-3xl animate-halo" />
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--lavender)]">
-              Margin notes
-            </div>
-            <ul className="mt-5 space-y-5">
-              {RECENT_NOTES.map((n) => (
-                <li key={n.text} className="relative pl-5">
-                  <span className="absolute left-0 top-2 h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)]/80" />
-                  <p className="font-hand text-lg leading-snug text-white/90">
-                    {n.text}
-                  </p>
-                  <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-                    {n.when}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 border-t border-white/5 pt-5">
-              <p className="text-sm font-light italic leading-relaxed text-muted-foreground">
-                &ldquo;We are a way for the cosmos to know itself.&rdquo;
-              </p>
-              <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground/70">
-                — Carl Sagan
-              </span>
-            </div>
-          </div>
-        </aside>
       </div>
+
     </Section>
   );
 }
