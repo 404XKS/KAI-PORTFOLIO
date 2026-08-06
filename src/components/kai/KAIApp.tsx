@@ -1550,15 +1550,14 @@ function Skills() {
 /* ---------------- Timeline ---------------- */
 
 const TIMELINE = [
-  { year: "2020", title: "Started programming", body: "First lines of code — Python, then curiosity took over." },
-  { year: "2022", title: "Web development", body: "HTML → CSS → JS → React. Built small sites for practice." },
-  { year: "2023", title: "First AI project", body: "Wrote a tiny classifier and understood how much I didn't know." },
-  { year: "2023–2024", title: "Arduino & hardware", body: "Moved bits into atoms — sensors, motors, and microcontrollers." },
-  { year: "2024", title: "Systems & tooling", body: "Deep dives into design systems, DX, and building for the long run." },
-  { year: "2025", title: "KAI started", body: "Began designing this personal operating system to route my work." },
-  { year: "2026+", title: "Future goals", body: "Contribute to open-source AI. Build for aerospace. Publish." },
+  { year: "2020", title: "Started programming", body: "First lines of code — Python, then curiosity took over.", tooltip: "Python was the first language. I spent weekends drawing shapes with turtles and solving small logic puzzles." },
+  { year: "2022", title: "Web development", body: "HTML → CSS → JS → React. Built small sites for practice.", tooltip: "Learned by cloning UI patterns I liked. CSS became a playground before it became a tool." },
+  { year: "2023", title: "First AI project", body: "Wrote a tiny classifier and understood how much I didn't know.", tooltip: "A simple image classifier built with TensorFlow. It worked, and it made me realize how much was underneath." },
+  { year: "2023–2024", title: "Arduino & hardware", body: "Moved bits into atoms — sensors, motors, and microcontrollers.", tooltip: "Built small circuits and sensors. The first time code made something move in the real world." },
+  { year: "2024", title: "Systems & tooling", body: "Deep dives into design systems, DX, and building for the long run.", tooltip: "Started caring about component structure, clean git history, and how projects age." },
+  { year: "2025", title: "KAI started", body: "Began designing this personal operating system to route my work.", tooltip: "KAI began as a way to organize my projects. It slowly turned into a portfolio with a personality." },
+  { year: "2026+", title: "Future goals", body: "Contribute to open-source AI. Build for aerospace. Publish.", tooltip: "Next: ship real tools, contribute to open source, and keep learning about aerospace systems." },
 ];
-
 
 function Timeline() {
   return (
@@ -1568,37 +1567,52 @@ function Timeline() {
       title="How I got here"
       intro="A quiet log of the years, kept mostly for myself."
     >
-      <div className="max-w-3xl">
-        <ol className="relative pl-8">
-          <span className="absolute left-0 top-2 bottom-6 w-px bg-gradient-to-b from-[color:var(--cyan-glow)]/50 via-[color:var(--lavender)]/25 to-transparent" />
-          {TIMELINE.map((t, i) => (
-            <li
-              key={t.year}
-              className={`relative mb-8 last:mb-0 ${i % 2 ? "lg:ml-8" : ""}`}
-            >
-              <span className="absolute -left-[38px] top-5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#070917] ring-1 ring-[color:var(--lavender)]/50">
-                <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-twinkle" />
-              </span>
-              <div className="group gradient-border relative overflow-hidden rounded-[1.75rem] glass p-6 hover-lift hover:[&]:-translate-y-1">
-                <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--cyan-glow)]/90">
-                  {t.year}
-                </div>
-                <div className="mt-2 font-display text-xl font-medium text-white">
-                  {t.title}
-                </div>
-                <p className="mt-1.5 text-sm font-light leading-relaxed text-muted-foreground">
-                  {t.body}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <TooltipProvider delayDuration={200}>
+        <div className="relative">
+          {/* horizontal track */}
+          <div className="absolute left-0 right-0 top-[15px] hidden h-px bg-gradient-to-r from-transparent via-[color:var(--lavender)]/30 to-transparent md:block" />
 
+          <ol className="flex snap-x gap-4 overflow-x-auto pb-6 md:grid md:grid-cols-7 md:gap-3 md:overflow-visible">
+            {TIMELINE.map((t) => (
+              <li key={t.year} className="min-w-[160px] snap-center md:min-w-0">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="group relative flex cursor-help flex-col items-center text-center">
+                      <span className="relative z-10 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#070917] ring-1 ring-[color:var(--lavender)]/50 transition-transform duration-300 group-hover:scale-125">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--cyan-glow)] animate-twinkle" />
+                      </span>
+                      <div className="mt-5 w-full rounded-[1.25rem] glass p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.04]">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[color:var(--cyan-glow)]/90">
+                          {t.year}
+                        </div>
+                        <div className="mt-1.5 font-display text-sm font-medium text-white">
+                          {t.title}
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-xs font-light leading-relaxed text-muted-foreground">
+                          {t.body}
+                        </p>
+                      </div>
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="top"
+                    className="max-w-[220px] rounded-xl border border-white/10 bg-[#0c1220]/95 px-4 py-3 text-xs text-white shadow-xl backdrop-blur-md"
+                  >
+                    <span className="mb-1 block font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--cyan-glow)]">
+                      {t.year}
+                    </span>
+                    {t.tooltip}
+                  </TooltipContent>
+                </Tooltip>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </TooltipProvider>
     </Section>
   );
 }
+
 
 
 /* ---------------- Tech Stack ---------------- */
