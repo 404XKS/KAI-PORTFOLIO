@@ -382,12 +382,10 @@ function ParallaxAurora() {
 const NAV = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "mission", label: "Mission" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "timeline", label: "Timeline" },
   { id: "stack", label: "Stack" },
-  { id: "principles", label: "Principles" },
   { id: "contact", label: "Contact" },
 ];
 
