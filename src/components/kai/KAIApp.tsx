@@ -1899,7 +1899,7 @@ export default function KAIApp() {
             <HomeCards />
             <About />
             <Projects />
-            <Metrics />
+            
             <Skills />
             <Timeline />
             <TechStack />
