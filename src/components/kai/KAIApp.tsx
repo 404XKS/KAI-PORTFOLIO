@@ -24,7 +24,6 @@ import {
   ChevronRight,
   Command,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -33,8 +32,6 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import {
@@ -382,12 +379,10 @@ function ParallaxAurora() {
 const NAV = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "mission", label: "Mission" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "timeline", label: "Timeline" },
   { id: "stack", label: "Stack" },
-  { id: "principles", label: "Principles" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -1067,74 +1062,6 @@ function About() {
   );
 }
 
-/* ---------------- Mission ---------------- */
-
-const MISSION = [
-  {
-    icon: Rocket,
-    title: "Mission",
-    body: "Ship intelligent, beautifully engineered tools that make abstract ideas tangible.",
-  },
-  {
-    icon: Telescope,
-    title: "Vision",
-    body: "A world where students can prototype spacecraft, AI, and physics from a laptop.",
-  },
-  {
-    icon: Brain,
-    title: "Currently Learning",
-    body: "Deep learning fundamentals, systems design, and orbital mechanics.",
-  },
-  {
-    icon: Orbit,
-    title: "Future Goals",
-    body: "Contribute to open-source AI, publish research, and build for aerospace.",
-  },
-];
-
-function Mission() {
-  return (
-    <Section
-      id="mission"
-      eyebrow="Directive log"
-      title="Mission control"
-      intro="Four coordinates that keep the ship pointed forward."
-    >
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {MISSION.map((m, i) => {
-          const layout = [
-            "lg:col-span-7",
-            "lg:col-span-5 lg:mt-10",
-            "lg:col-span-5 lg:-mt-4",
-            "lg:col-span-7 lg:mt-2",
-          ][i];
-          return (
-            <div
-              key={m.title}
-              className={`group gradient-border relative overflow-hidden rounded-[2rem] glass p-7 hover-lift hover:[&]:-translate-y-1 ${layout}`}
-            >
-              <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-[color:var(--lavender)]/15 blur-3xl animate-halo" />
-              <div className="relative flex items-start gap-5">
-                <div className="glass-strong flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
-                  <m.icon className="h-5 w-5 text-[color:var(--cyan-glow)]" />
-                </div>
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--lavender)]">
-                    {m.title}
-                  </div>
-                  <p className="mt-2.5 text-lg font-light leading-relaxed text-white/90">
-                    {m.body}
-                  </p>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </Section>
-  );
-}
 
 /* ---------------- Projects ---------------- */
 
@@ -1745,60 +1672,6 @@ function Metrics() {
   );
 }
 
-/* ---------------- Engineering Principles ---------------- */
-
-const PRINCIPLES = [
-  { title: "Modular architecture", body: "Small parts that trust each other." },
-  { title: "Readable code", body: "Written for the person on-call at 2am." },
-  { title: "Accessibility", body: "If it isn't reachable, it isn't shipped." },
-  { title: "Scalability", body: "Design for one, plan for a million." },
-  { title: "Performance", body: "Every millisecond is user attention." },
-  { title: "Problem solving", body: "Steel-man the problem first." },
-  { title: "Curiosity", body: "The best debugger is a question." },
-  { title: "Continuous learning", body: "Stay a beginner on purpose." },
-];
-
-function Principles() {
-  return (
-    <Section
-      id="principles"
-      eyebrow="Operating manual"
-      title={
-        <>
-          Things I try to <span className="text-lavender-gradient">hold to</span>
-        </>
-      }
-      intro="Whether anyone's watching or not."
-    >
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
-        {PRINCIPLES.map((p, i) => (
-          <div
-            key={p.title}
-            className={`group gradient-border relative break-inside-avoid overflow-hidden rounded-[1.75rem] glass hover-lift hover:[&]:-translate-y-1 ${
-              i % 3 === 0 ? "p-7" : "p-5"
-            }`}
-          >
-            <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <span className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[color:var(--lavender)]/15 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--cyan-glow)]/80">
-              {String(i + 1).padStart(2, "0")}
-            </div>
-            <div
-              className={`mt-2 font-display font-medium text-white ${
-                i % 3 === 0 ? "text-2xl" : "text-lg"
-              }`}
-            >
-              {p.title}
-            </div>
-            <p className="mt-1.5 text-sm font-light leading-relaxed text-muted-foreground">
-              {p.body}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Section>
-  );
-}
 
 
 /* ---------------- (Build log removed — notes folded into Timeline) ---------------- */
@@ -1807,115 +1680,51 @@ function Principles() {
 /* ---------------- Contact ---------------- */
 
 function Contact() {
-  const [sending, setSending] = useState(false);
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSending(true);
-    setTimeout(() => {
-      setSending(false);
-      toast.success("Signal received", {
-        description: "KAI has queued your message. Reply on the next uplink.",
-      });
-      (e.target as HTMLFormElement).reset();
-    }, 900);
-  };
+  const links = [
+    { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
+    { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
+    { icon: Instagram, label: "Instagram", value: "@kash.ikaxoxo", href: "https://instagram.com/kash.ikaxoxo" },
+  ];
   return (
     <Section
       id="contact"
       eyebrow="Open channel"
       title="Contact"
-      intro="The comms panel is open. Say hello, share ideas, or just wave."
+      intro="Find me on the corners of the internet I actually use."
     >
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <div className="space-y-3">
-          {[
-            { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
-            { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
-            { icon: Instagram, label: "Instagram", value: "@kash.ikaxoxo", href: "https://instagram.com/kash.ikaxoxo" },
-          ].map((c) => (
-            <a
-              key={c.label}
-              href={c.href ?? "#"}
-              target={c.href ? "_blank" : undefined}
-              rel={c.href ? "noopener noreferrer" : undefined}
-              onClick={(e) => {
-                if (!c.href) {
-                  e.preventDefault();
-                  navigator.clipboard?.writeText(c.value).catch(() => {});
-                  toast(`${c.label} copied`, { description: c.value });
-                }
-              }}
-              className="group flex items-center justify-between rounded-xl glass p-4 hover-lift hover:border-[color:var(--electric)]/50"
-            >
-              <div className="flex items-center gap-3">
-                <div className="glass-strong flex h-10 w-10 items-center justify-center rounded-lg">
-                  <c.icon className="h-4 w-4 text-[color:var(--cyan-glow)]" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {links.map((c) => (
+          <a
+            key={c.label}
+            href={c.href ?? "#"}
+            target={c.href ? "_blank" : undefined}
+            rel={c.href ? "noopener noreferrer" : undefined}
+            onClick={(e) => {
+              if (!c.href) {
+                e.preventDefault();
+                navigator.clipboard?.writeText(c.value).catch(() => {});
+                toast(`${c.label} copied`, { description: c.value });
+              }
+            }}
+            className="group gradient-border relative overflow-hidden rounded-2xl glass p-5 hover-lift hover:[&]:-translate-y-1 hover:border-[color:var(--electric)]/50"
+          >
+            <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="relative flex flex-col gap-4">
+              <div className="glass-strong flex h-11 w-11 items-center justify-center rounded-xl">
+                <c.icon className="h-5 w-5 text-[color:var(--cyan-glow)]" />
+              </div>
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  {c.label}
                 </div>
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                    {c.label}
-                  </div>
-                  <div className="text-sm text-white">{c.value}</div>
+                <div className="mt-1 font-display text-lg font-medium text-white">
+                  {c.value}
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-            </a>
-          ))}
-        </div>
-        <form
-          onSubmit={onSubmit}
-          className="glass-strong space-y-4 rounded-2xl p-6"
-        >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="block">
-              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                Callsign
-              </span>
-              <Input
-                required
-                placeholder="Your name"
-                className="border-white/10 bg-white/5 text-white placeholder:text-muted-foreground"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                Frequency
-              </span>
-              <Input
-                type="email"
-                required
-                placeholder="you@domain.com"
-                className="border-white/10 bg-white/5 text-white placeholder:text-muted-foreground"
-              />
-            </label>
-          </div>
-          <label className="block">
-            <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Transmission
-            </span>
-            <Textarea
-              required
-              rows={5}
-              placeholder="What are you building?"
-              className="border-white/10 bg-white/5 text-white placeholder:text-muted-foreground"
-            />
-          </label>
-          <Button
-            type="submit"
-            disabled={sending}
-            className="h-11 rounded-full bg-gradient-to-r from-[color:var(--electric)] to-[color:var(--violet-glow)] px-6 text-white"
-          >
-            {sending ? (
-              <>
-                <Signal className="mr-2 h-4 w-4 animate-pulse" /> Transmitting...
-              </>
-            ) : (
-              <>
-                <Signal className="mr-2 h-4 w-4" /> Send transmission
-              </>
-            )}
-          </Button>
-        </form>
+            </div>
+            <ArrowUpRight className="absolute right-4 top-4 h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+          </a>
+        ))}
       </div>
     </Section>
   );
@@ -2087,15 +1896,12 @@ export default function KAIApp() {
             <Hero />
             <HomeCards />
             <About />
-            <Mission />
             <Projects />
             <Metrics />
             <Skills />
             <Timeline />
             <TechStack />
-            <Principles />
             <Contact />
-
           </main>
           <Footer />
           {secret && <Satellite2D />}
