@@ -1683,115 +1683,51 @@ function Metrics() {
 /* ---------------- Contact ---------------- */
 
 function Contact() {
-  const [sending, setSending] = useState(false);
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSending(true);
-    setTimeout(() => {
-      setSending(false);
-      toast.success("Signal received", {
-        description: "KAI has queued your message. Reply on the next uplink.",
-      });
-      (e.target as HTMLFormElement).reset();
-    }, 900);
-  };
+  const links = [
+    { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
+    { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
+    { icon: Instagram, label: "Instagram", value: "@kash.ikaxoxo", href: "https://instagram.com/kash.ikaxoxo" },
+  ];
   return (
     <Section
       id="contact"
       eyebrow="Open channel"
       title="Contact"
-      intro="The comms panel is open. Say hello, share ideas, or just wave."
+      intro="Find me on the corners of the internet I actually use."
     >
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <div className="space-y-3">
-          {[
-            { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
-            { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
-            { icon: Instagram, label: "Instagram", value: "@kash.ikaxoxo", href: "https://instagram.com/kash.ikaxoxo" },
-          ].map((c) => (
-            <a
-              key={c.label}
-              href={c.href ?? "#"}
-              target={c.href ? "_blank" : undefined}
-              rel={c.href ? "noopener noreferrer" : undefined}
-              onClick={(e) => {
-                if (!c.href) {
-                  e.preventDefault();
-                  navigator.clipboard?.writeText(c.value).catch(() => {});
-                  toast(`${c.label} copied`, { description: c.value });
-                }
-              }}
-              className="group flex items-center justify-between rounded-xl glass p-4 hover-lift hover:border-[color:var(--electric)]/50"
-            >
-              <div className="flex items-center gap-3">
-                <div className="glass-strong flex h-10 w-10 items-center justify-center rounded-lg">
-                  <c.icon className="h-4 w-4 text-[color:var(--cyan-glow)]" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {links.map((c) => (
+          <a
+            key={c.label}
+            href={c.href ?? "#"}
+            target={c.href ? "_blank" : undefined}
+            rel={c.href ? "noopener noreferrer" : undefined}
+            onClick={(e) => {
+              if (!c.href) {
+                e.preventDefault();
+                navigator.clipboard?.writeText(c.value).catch(() => {});
+                toast(`${c.label} copied`, { description: c.value });
+              }
+            }}
+            className="group gradient-border relative overflow-hidden rounded-2xl glass p-5 hover-lift hover:[&]:-translate-y-1 hover:border-[color:var(--electric)]/50"
+          >
+            <span className="gradient-border-glow opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="relative flex flex-col gap-4">
+              <div className="glass-strong flex h-11 w-11 items-center justify-center rounded-xl">
+                <c.icon className="h-5 w-5 text-[color:var(--cyan-glow)]" />
+              </div>
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  {c.label}
                 </div>
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                    {c.label}
-                  </div>
-                  <div className="text-sm text-white">{c.value}</div>
+                <div className="mt-1 font-display text-lg font-medium text-white">
+                  {c.value}
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-            </a>
-          ))}
-        </div>
-        <form
-          onSubmit={onSubmit}
-          className="glass-strong space-y-4 rounded-2xl p-6"
-        >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="block">
-              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                Callsign
-              </span>
-              <Input
-                required
-                placeholder="Your name"
-                className="border-white/10 bg-white/5 text-white placeholder:text-muted-foreground"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                Frequency
-              </span>
-              <Input
-                type="email"
-                required
-                placeholder="you@domain.com"
-                className="border-white/10 bg-white/5 text-white placeholder:text-muted-foreground"
-              />
-            </label>
-          </div>
-          <label className="block">
-            <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Transmission
-            </span>
-            <Textarea
-              required
-              rows={5}
-              placeholder="What are you building?"
-              className="border-white/10 bg-white/5 text-white placeholder:text-muted-foreground"
-            />
-          </label>
-          <Button
-            type="submit"
-            disabled={sending}
-            className="h-11 rounded-full bg-gradient-to-r from-[color:var(--electric)] to-[color:var(--violet-glow)] px-6 text-white"
-          >
-            {sending ? (
-              <>
-                <Signal className="mr-2 h-4 w-4 animate-pulse" /> Transmitting...
-              </>
-            ) : (
-              <>
-                <Signal className="mr-2 h-4 w-4" /> Send transmission
-              </>
-            )}
-          </Button>
-        </form>
+            </div>
+            <ArrowUpRight className="absolute right-4 top-4 h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+          </a>
+        ))}
       </div>
     </Section>
   );
