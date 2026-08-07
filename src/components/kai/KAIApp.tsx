@@ -23,6 +23,11 @@ import {
   Signal,
   ChevronRight,
   Command,
+  BookOpen,
+  TreePine,
+  Coffee,
+  Music,
+  Moon,
 } from "lucide-react";
 import {
   Dialog,
@@ -509,13 +514,13 @@ function HeroLeft() {
           Hi, I&apos;m Kashika.
         </p>
         <p className="text-sm text-muted-foreground">
-          Class 12 Student · AI Enthusiast · Full Stack Developer
+          I make things, read a lot, and keep odd hours.
         </p>
       </div>
 
       <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-        I build intelligent software, AI systems, and automation — with a soft
-        spot for astronomy, aerospace, and creative engineering.
+        KAI is where the things I&apos;m curious about end up — code, stars,
+        half-finished ideas and the books I keep going back to.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-1.5">
@@ -857,12 +862,12 @@ const HOME_CARDS: {
   value: string;
   href?: string;
 }[] = [
-  { icon: Rocket, label: "Current Mission", value: "Ship KAI v1.0", href: "#mission" },
-  { icon: Sparkles, label: "Latest Project", value: "AstroScope", href: "#projects" },
-  { icon: Telescope, label: "Upcoming Goals", value: "Open-source AI", href: "#timeline" },
-  { icon: Signal, label: "AI Status", value: "All systems operational" },
-  { icon: Command, label: "Quick Access", value: "Press ⌘K anywhere" },
-  { icon: Zap, label: "Productivity", value: "Deep focus · 04:12h" },
+  { icon: BookOpen, label: "Reading now", value: "Another fantasy novel" },
+  { icon: Moon, label: "Latest rabbit hole", value: "How orbits actually work" },
+  { icon: Sparkles, label: "Building", value: "AstroScope", href: "#projects" },
+  { icon: Coffee, label: "Favourite place", value: "Anywhere with trees" },
+  { icon: Music, label: "Current soundtrack", value: "Rain, mostly" },
+  { icon: Command, label: "Quick access", value: "Press ⌘K anywhere" },
 ];
 
 function HomeCards() {
@@ -875,9 +880,9 @@ function HomeCards() {
     "sm:col-span-4 lg:col-span-5 lg:mt-1",
   ];
   return (
-    <section className="relative mx-auto max-w-6xl px-6 pb-24">
-      <p className="mb-6 font-hand text-xl text-white/70">
-        a few things running right now ✧
+    <section className="relative mx-auto max-w-6xl px-6 pb-32">
+      <p className="mb-8 font-mono text-[10px] uppercase tracking-[0.35em] text-muted-foreground">
+        Currently
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-8 lg:grid-cols-12">
         {HOME_CARDS.map((c, i) => {
@@ -993,69 +998,66 @@ function ProfilePhoto() {
   );
 }
 
+const LIKES = [
+  { icon: TreePine, label: "Forests" },
+  { icon: BookOpen, label: "Fantasy romance" },
+  { icon: Sparkles, label: "Golden retrievers" },
+  { icon: Moon, label: "Ragdoll cats" },
+  { icon: Coffee, label: "Quiet afternoons" },
+  { icon: Layers, label: "Simple things" },
+];
+
 function About() {
-  const interests = [
-    "Artificial Intelligence",
-    "Astronomy",
-    "Aerospace",
-    "Automation",
-    "Creative Coding",
-    "Engineering",
-  ];
-  const tags = ["#student-dev", "Class 12", "AI Enthusiast", "Full Stack"];
   return (
     <Section
       id="about"
-      eyebrow="Operator profile"
+      eyebrow="About"
       title={
         <>
           Hi, I&apos;m <span className="text-gradient">Kashika</span>.
         </>
       }
     >
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="flex justify-center lg:justify-start">
           <ProfilePhoto />
         </div>
-        <div className="space-y-6">
-          <div className="flex flex-wrap gap-2">
-            {tags.map((t) => (
-              <Badge
-                key={t}
-                variant="outline"
-                className="rounded-full border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-white"
-              >
-                {t}
-              </Badge>
-            ))}
-          </div>
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            I build software from a small desk that feels bigger than the room.
-            KAI is my personal operating system — a place to route ideas about
-            AI, space, and elegant engineering into working things.
+        <div className="max-w-xl space-y-7 text-[17px] leading-[1.85] font-light text-muted-foreground">
+          <p>
+            I grew up around forests, so quiet still feels like the normal
+            setting for a day.
           </p>
-          <div>
-            <div className="mb-3 font-mono text-[10px] uppercase tracking-widest text-[color:var(--cyan-glow)]">
-              Interested in
+          <p>
+            Most of my favourite evenings look the same — a blanket, snacks, and
+            a fantasy novel I said I&apos;d only read one chapter of.
+          </p>
+          <p>
+            I like learning things that have nothing to do with each other.
+            Sometimes it&apos;s code. Sometimes it&apos;s how a telescope
+            focuses light, or why a circuit refuses to work at 11 PM.
+          </p>
+          <p>
+            I&apos;m an introvert with a very small circle of friends, and
+            somehow they&apos;re the loudest people I know. It balances out.
+          </p>
+          <p className="text-white">
+            KAI is where all of that ends up in one place — the projects, the
+            curiosity, and whatever I&apos;m in the middle of learning.
+          </p>
+
+          <div className="pt-6">
+            <div className="mb-5 font-mono text-[10px] uppercase tracking-[0.35em] text-[color:var(--lavender)]/90">
+              Things I like
             </div>
-            <div className="flex flex-wrap gap-2">
-              {interests.map((i) => (
-                <span
-                  key={i}
-                  className="glass rounded-full px-3 py-1.5 text-sm text-white hover:border-[color:var(--electric)]/60 transition-colors"
-                >
-                  {i}
-                </span>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3">
+              {LIKES.map((l) => (
+                <div key={l.label} className="flex items-center gap-2.5">
+                  <l.icon className="h-3.5 w-3.5 text-[color:var(--cyan-glow)]/80" />
+                  <span className="text-sm text-white/85">{l.label}</span>
+                </div>
               ))}
             </div>
           </div>
-          <blockquote className="glass-strong rounded-2xl p-6 text-lg leading-relaxed text-white">
-            <span className="mr-2 font-display text-4xl text-[color:var(--electric)]">
-              &ldquo;
-            </span>
-            I enjoy building software that solves real problems while making
-            technology feel a little magical.
-          </blockquote>
         </div>
       </div>
     </Section>
@@ -1454,9 +1456,9 @@ function Skills() {
   return (
     <Section
       id="skills"
-      eyebrow="Signal profile"
-      title="Skills matrix"
-      intro="Floating modules. Each one lights up when you look at it."
+      eyebrow="Tools"
+      title="What I work with"
+      intro="Things I reach for often enough to know their quirks."
     >
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {SKILLS.map((s, i) => (
