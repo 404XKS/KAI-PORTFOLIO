@@ -1963,15 +1963,12 @@ export default function KAIApp() {
             <Hero />
             <HomeCards />
             <About />
-            <Mission />
             <Projects />
             <Metrics />
             <Skills />
             <Timeline />
             <TechStack />
-            <Principles />
             <Contact />
-
           </main>
           <Footer />
           {secret && <Satellite2D />}
