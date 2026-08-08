@@ -653,6 +653,36 @@ const SUGGESTED_PROMPTS = [
   "Where's she headed next?",
 ];
 
+const RABBIT_HOLE_FACTS = [
+  "A day on Venus is longer than a year on Venus. Somehow I know this now, and I'm not sure what to do with that information.",
+  "Octopuses have three hearts, and when they swim, one of them just stops. Completely unnecessary information. You're welcome.",
+  "There's a species of jellyfish that can age backwards. Biologically immortal. Meanwhile I can't even keep a succulent alive.",
+  "The word 'serendipity' was coined from a Persian fairy tale called 'The Three Princes of Serendip.' Even randomness has backstory.",
+  "Bananas are technically berries, but strawberries aren't. Botany has been lying to us this whole time.",
+  "Forests use fungi to send nutrients and messages between trees. Trees gossip. I respect that.",
+  "The first computer bug was an actual moth stuck in a relay. We've gone from literal moths to metaphorical chaos. Impressive.",
+  "Crows can remember human faces and hold grudges. So if one looks at you funny, you probably deserve it.",
+  "There's a cloud of alcohol in space roughly the size of our solar system. The universe knows what it's doing.",
+  "Wombat poop is cube-shaped. Nature has a sense of geometry and apparently a lot of free time.",
+];
+
+const BUG_EXE_SEQUENCE = [
+  "> bug.exe",
+  "INITIALIZING DEBUGGER...",
+  "██████████████ 100%",
+  "Scanning...",
+  "Problem found.",
+  "Cause: unknown.",
+  "Possible solution: stare at it harder.",
+  "Attempting solution...",
+  "...",
+  "...",
+  "The bug has chosen violence.",
+  "STATUS: unresolved.",
+];
+
+const BUG_EXE_FINALE = "I've stared at it long enough.\n\nIt should apologise by now.";
+
 // Swap this for a real API call (OpenAI / Gemini / Lovable AI Gateway) later.
 async function generateKaiReply(input: string): Promise<string> {
   const q = input.toLowerCase();
@@ -682,6 +712,7 @@ function ChatKAI() {
   const [messages, setMessages] = useState<ChatMsg[]>([KAI_GREETING]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [typingLabel, setTypingLabel] = useState("KAI is thinking");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -690,6 +721,13 @@ function ChatKAI() {
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, typing]);
 
+  const addKaiMessage = (text: string) => {
+    setMessages((m) => [
+      ...m,
+      { id: `k-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, role: "kai", text, time: Date.now() },
+    ]);
+  };
+
   const send = async (text: string) => {
     const t = text.trim();
     if (!t || typing) return;
@@ -697,12 +735,39 @@ function ChatKAI() {
     setMessages((m) => [...m, user]);
     setInput("");
     setTyping(true);
+
+    const cmd = t.toLowerCase();
+
+    if (cmd === "rabbit.hole") {
+      setTypingLabel("opening rabbit hole...");
+      await new Promise((r) => setTimeout(r, 900 + Math.random() * 500));
+      const fact = RABBIT_HOLE_FACTS[Math.floor(Math.random() * RABBIT_HOLE_FACTS.length)];
+      setTyping(false);
+      setTypingLabel("KAI is thinking");
+      addKaiMessage(`Today's unnecessary piece of information:\n\n${fact}\n\nDid this help with anything? No. Was it interesting? Also yes.`);
+      return;
+    }
+
+    if (cmd === "bug.exe") {
+      setTypingLabel("initializing debugger...");
+      await new Promise((r) => setTimeout(r, 600));
+      setTyping(false);
+      for (const line of BUG_EXE_SEQUENCE) {
+        addKaiMessage(`\`\`\`\n${line}\n\`\`\``);
+        await new Promise((r) => setTimeout(r, line.startsWith("...") ? 700 : 350));
+      }
+      setTyping(true);
+      setTypingLabel("KAI is thinking");
+      await new Promise((r) => setTimeout(r, 700));
+      setTyping(false);
+      addKaiMessage(BUG_EXE_FINALE);
+      return;
+    }
+
+    setTypingLabel("KAI is thinking");
     const reply = await generateKaiReply(t);
     setTyping(false);
-    setMessages((m) => [
-      ...m,
-      { id: `k-${Date.now()}`, role: "kai", text: reply, time: Date.now() },
-    ]);
+    addKaiMessage(reply);
   };
 
   return (
@@ -753,7 +818,7 @@ function ChatKAI() {
                   style={{ animationDelay: "240ms" }}
                 />
                 <span className="ml-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  KAI is thinking
+                  {typingLabel}
                 </span>
               </div>
             </div>
@@ -824,7 +889,13 @@ function ChatBubble({ msg }: { msg: ChatMsg }) {
     hour: "2-digit",
     minute: "2-digit",
   });
-  const html = msg.text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const html = msg.text
+    .replace(/```([\s\S]*?)```/g, (_, code) => {
+      const cleaned = code.replace(/^\n|\n$/g, "");
+      return `<pre class="my-1.5 overflow-x-auto rounded-lg border border-white/10 bg-black/40 px-2.5 py-1.5 font-mono text-xs text-[color:var(--cyan-glow)]">${cleaned.replace(/</g, "&lt;")}</pre>`;
+    })
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br />");
   return (
     <div className={`flex items-end gap-2 ${isUser ? "flex-row-reverse" : ""}`}>
       <ChatAvatar role={msg.role} />
