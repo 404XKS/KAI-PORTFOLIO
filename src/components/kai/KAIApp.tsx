@@ -234,6 +234,8 @@ function GalaxyBackground() {
       })),
     [],
   );
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
     const onScroll = () => {
       if (ref.current)
@@ -246,7 +248,7 @@ function GalaxyBackground() {
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-galaxy">
       <div className="absolute inset-[-12%] bg-galaxy-veil animate-galaxy opacity-80" />
       <div ref={ref} className="absolute inset-0 will-change-transform">
-        {stars.map((st, i) => (
+        {mounted && stars.map((st, i) => (
           <span
             key={i}
             className="absolute rounded-full bg-white animate-twinkle"
