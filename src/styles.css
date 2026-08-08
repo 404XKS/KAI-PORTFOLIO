@@ -416,11 +416,12 @@
 @utility bg-galaxy {
   background-color: #05060f;
   background-image:
-    radial-gradient(ellipse 90% 60% at 12% -5%, oklch(0.32 0.09 275 / 0.55), transparent 62%),
-    radial-gradient(ellipse 70% 50% at 88% 8%, oklch(0.3 0.07 245 / 0.42), transparent 65%),
-    radial-gradient(ellipse 80% 55% at 78% 62%, oklch(0.28 0.08 305 / 0.4), transparent 66%),
-    radial-gradient(ellipse 70% 45% at 18% 78%, oklch(0.3 0.06 210 / 0.32), transparent 66%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, oklch(0.14 0.03 268 / 0.75), #05060f 78%);
+    radial-gradient(ellipse 95% 65% at 10% -8%, oklch(0.38 0.1 278 / 0.5), transparent 60%),
+    radial-gradient(ellipse 75% 55% at 92% 6%, oklch(0.34 0.08 240 / 0.42), transparent 62%),
+    radial-gradient(ellipse 85% 60% at 80% 58%, oklch(0.33 0.09 308 / 0.38), transparent 64%),
+    radial-gradient(ellipse 75% 50% at 14% 74%, oklch(0.33 0.07 205 / 0.34), transparent 64%),
+    radial-gradient(ellipse 60% 45% at 48% 40%, oklch(0.3 0.06 268 / 0.32), transparent 70%),
+    linear-gradient(180deg, oklch(0.19 0.04 270), oklch(0.15 0.035 268) 45%, oklch(0.13 0.03 272) 100%);
 }
 
 @utility bg-galaxy-veil {
