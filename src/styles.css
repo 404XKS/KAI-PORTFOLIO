@@ -92,10 +92,47 @@
   --shadow-soft: 0 24px 70px -30px oklch(0.6 0.12 285 / 0.55);
 }
 
+/* ---- Accent themes (cyan default / lavender / rose) ---- */
+:root,
+[data-accent="cyan"] {
+  --electric: oklch(0.74 0.15 252);
+  --cyan-glow: oklch(0.85 0.11 208);
+  --violet-glow: oklch(0.74 0.15 300);
+  --lavender: oklch(0.82 0.09 295);
+  --primary: oklch(0.78 0.13 240);
+  --ring: oklch(0.8 0.12 235 / 0.6);
+  --accent-swatch: oklch(0.85 0.11 208);
+}
+
+:root {
+  --glow-soft: color-mix(in oklab, var(--electric) 45%, transparent);
+  --glow-strong: color-mix(in oklab, var(--cyan-glow) 85%, transparent);
+}
+
+[data-accent="lavender"] {
+  --electric: oklch(0.74 0.12 292);
+  --cyan-glow: oklch(0.85 0.08 300);
+  --violet-glow: oklch(0.72 0.13 315);
+  --lavender: oklch(0.86 0.07 300);
+  --primary: oklch(0.78 0.11 297);
+  --ring: oklch(0.8 0.1 297 / 0.6);
+  --accent-swatch: oklch(0.83 0.09 300);
+}
+
+[data-accent="rose"] {
+  --electric: oklch(0.72 0.1 12);
+  --cyan-glow: oklch(0.83 0.07 18);
+  --violet-glow: oklch(0.7 0.09 350);
+  --lavender: oklch(0.86 0.05 15);
+  --primary: oklch(0.77 0.09 14);
+  --ring: oklch(0.79 0.09 14 / 0.6);
+  --accent-swatch: oklch(0.81 0.08 16);
+}
+
 @layer base {
   html,
   body {
-    background-color: #070917;
+    background-color: #05060f;
     color: var(--foreground);
     font-family: var(--font-sans);
     font-weight: 300;
@@ -106,7 +143,7 @@
     border-color: var(--color-border);
   }
   ::selection {
-    background: oklch(0.74 0.15 300 / 0.3);
+    background: color-mix(in oklab, var(--violet-glow) 32%, transparent);
     color: white;
   }
   html {
@@ -118,8 +155,8 @@
   ::-webkit-scrollbar-thumb {
     background: linear-gradient(
       180deg,
-      oklch(0.74 0.15 252 / 0.5),
-      oklch(0.74 0.15 300 / 0.5)
+      color-mix(in oklab, var(--electric) 50%, transparent),
+      color-mix(in oklab, var(--violet-glow) 50%, transparent)
     );
     border-radius: 999px;
     border: 3px solid transparent;
@@ -184,10 +221,10 @@
   padding: 1px;
   background: linear-gradient(
     140deg,
-    oklch(0.85 0.11 208 / 0.5),
-    oklch(0.82 0.09 295 / 0.25),
+    color-mix(in oklab, var(--cyan-glow) 50%, transparent),
+    color-mix(in oklab, var(--lavender) 25%, transparent),
     transparent 55%,
-    oklch(0.74 0.15 300 / 0.35)
+    color-mix(in oklab, var(--violet-glow) 35%, transparent)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -204,8 +241,8 @@
   background: linear-gradient(
     120deg,
     oklch(0.97 0.02 280) 0%,
-    oklch(0.85 0.11 208) 40%,
-    oklch(0.8 0.12 300) 100%
+    var(--cyan-glow) 40%,
+    var(--violet-glow) 100%
   );
   background-clip: text;
   color: transparent;
@@ -214,8 +251,8 @@
 @utility text-lavender-gradient {
   background: linear-gradient(
     120deg,
-    oklch(0.93 0.03 280),
-    oklch(0.82 0.09 295)
+    oklch(0.95 0.02 280),
+    var(--lavender)
   );
   background-clip: text;
   color: transparent;
@@ -229,7 +266,7 @@
 @utility glow-ring {
   box-shadow:
     0 0 0 1px oklch(0.88 0.05 292 / 0.1),
-    0 0 60px -14px oklch(0.74 0.15 280 / 0.45),
+    0 0 60px -14px color-mix(in oklab, var(--electric) 45%, transparent),
     inset 0 1px 0 oklch(1 0 0 / 0.07);
 }
 
@@ -250,14 +287,14 @@
   overflow: hidden;
   background-image: linear-gradient(
     115deg,
-    oklch(0.74 0.15 252),
-    oklch(0.78 0.12 285),
-    oklch(0.74 0.15 300)
+    var(--electric),
+    color-mix(in oklab, var(--electric) 50%, var(--violet-glow)),
+    var(--violet-glow)
   );
   background-size: 200% 200%;
   animation: gradient-move 9s ease infinite;
   box-shadow:
-    0 12px 36px -14px oklch(0.74 0.15 280 / 0.75),
+    0 12px 36px -14px color-mix(in oklab, var(--electric) 70%, transparent),
     inset 0 1px 0 oklch(1 0 0 / 0.28);
   transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms;
 }
@@ -306,8 +343,8 @@
   100% { transform: translateY(100vh); }
 }
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.78 0.12 280 / 0.35); }
-  50% { box-shadow: 0 0 40px 10px oklch(0.78 0.12 280 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--electric) 35%, transparent); }
+  50% { box-shadow: 0 0 40px 10px transparent; }
 }
 @keyframes halo {
   0%, 100% { opacity: 0.35; transform: scale(1); }
@@ -373,3 +410,29 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ---- Deep space galaxy backdrop (accent independent) ---- */
+@utility bg-galaxy {
+  background-color: #060815;
+  background-image:
+    radial-gradient(ellipse 95% 65% at 8% -6%, oklch(0.45 0.11 280 / 0.55), transparent 62%),
+    radial-gradient(ellipse 80% 58% at 95% 4%, oklch(0.4 0.09 238 / 0.5), transparent 64%),
+    radial-gradient(ellipse 85% 62% at 82% 60%, oklch(0.4 0.1 310 / 0.45), transparent 66%),
+    radial-gradient(ellipse 78% 52% at 10% 78%, oklch(0.4 0.08 202 / 0.4), transparent 66%),
+    radial-gradient(ellipse 62% 48% at 46% 42%, oklch(0.34 0.07 268 / 0.4), transparent 72%),
+    linear-gradient(180deg, oklch(0.22 0.05 272), oklch(0.17 0.04 266) 50%, oklch(0.15 0.035 276) 100%);
+}
+
+@utility bg-galaxy-veil {
+  background-image:
+    radial-gradient(ellipse 40% 30% at 30% 22%, oklch(0.45 0.1 295 / 0.16), transparent 70%),
+    radial-gradient(ellipse 35% 28% at 70% 70%, oklch(0.45 0.09 215 / 0.14), transparent 70%);
+  filter: blur(40px);
+}
+
+@keyframes galaxy-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+  50% { transform: translate3d(-1.5%, 1.2%, 0) scale(1.09); }
+}
+.animate-galaxy { animation: galaxy-drift 40s ease-in-out infinite; }
