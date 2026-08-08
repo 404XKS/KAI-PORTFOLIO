@@ -818,7 +818,7 @@ function ChatKAI() {
                   style={{ animationDelay: "240ms" }}
                 />
                 <span className="ml-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  KAI is thinking
+                  {typingLabel}
                 </span>
               </div>
             </div>
