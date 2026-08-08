@@ -174,6 +174,99 @@ function KaiMark({ className }: { className?: string }) {
 
 /* ---------------- Background layers ---------------- */
 
+const ACCENTS = [
+  { id: "cyan", label: "Cyan", swatch: "oklch(0.85 0.11 208)" },
+  { id: "lavender", label: "Lavender", swatch: "oklch(0.83 0.09 300)" },
+  { id: "rose", label: "Rose", swatch: "oklch(0.81 0.08 16)" },
+] as const;
+
+type AccentId = (typeof ACCENTS)[number]["id"];
+
+function useAccent() {
+  const [accent, setAccent] = useState<AccentId>("cyan");
+  useEffect(() => {
+    const saved = localStorage.getItem("kai-accent") as AccentId | null;
+    if (saved && ACCENTS.some((a) => a.id === saved)) setAccent(saved);
+  }, []);
+  useEffect(() => {
+    document.documentElement.setAttribute("data-accent", accent);
+    localStorage.setItem("kai-accent", accent);
+  }, [accent]);
+  return [accent, setAccent] as const;
+}
+
+function AccentToggle() {
+  const [accent, setAccent] = useAccent();
+  return (
+    <div className="ml-1 flex items-center gap-1.5" role="group" aria-label="Accent colour">
+      {ACCENTS.map((a) => (
+        <button
+          key={a.id}
+          type="button"
+          onClick={() => setAccent(a.id)}
+          aria-label={`${a.label} accent`}
+          aria-pressed={accent === a.id}
+          className={`h-3.5 w-3.5 rounded-full transition-all duration-300 ${
+            accent === a.id
+              ? "ring-2 ring-white/70 ring-offset-2 ring-offset-transparent scale-110"
+              : "opacity-55 hover:opacity-90"
+          }`}
+          style={{
+            background: a.swatch,
+            boxShadow: accent === a.id ? `0 0 14px ${a.swatch}` : "none",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function GalaxyBackground() {
+  const ref = useRef<HTMLDivElement>(null);
+  const stars = useMemo(
+    () =>
+      Array.from({ length: 120 }).map(() => ({
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        s: Math.random() * 1.4 + 0.3,
+        d: Math.random() * 6,
+        o: Math.random() * 0.4 + 0.2,
+      })),
+    [],
+  );
+  useEffect(() => {
+    const onScroll = () => {
+      if (ref.current)
+        ref.current.style.transform = `translate3d(0, ${window.scrollY * -0.02}px, 0)`;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-galaxy">
+      <div className="absolute inset-[-12%] bg-galaxy-veil animate-galaxy opacity-80" />
+      <div ref={ref} className="absolute inset-0 will-change-transform">
+        {stars.map((st, i) => (
+          <span
+            key={i}
+            className="absolute rounded-full bg-white animate-twinkle"
+            style={{
+              left: `${st.x}%`,
+              top: `${st.y}%`,
+              width: `${st.s}px`,
+              height: `${st.s}px`,
+              opacity: st.o,
+              animationDelay: `${st.d}s`,
+              animationDuration: `${5 + st.d}s`,
+            }}
+          />
+        ))}
+      </div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(5,6,15,0.55)_100%)]" />
+    </div>
+  );
+}
+
 function StarField() {
   const stars = useMemo(
     () =>
@@ -436,6 +529,8 @@ function TopNav({ onCmd }: { onCmd: () => void }) {
             </a>
           ))}
         </div>
+        <div className="mx-1 hidden h-5 w-px bg-white/10 sm:block" />
+        <AccentToggle />
         <button
           onClick={onCmd}
           className="ml-1 flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest text-muted-foreground hover:text-white transition"
@@ -1951,7 +2046,8 @@ export default function KAIApp() {
   }, []);
 
   return (
-    <div className="relative min-h-dvh overflow-x-clip bg-[#050505] text-foreground">
+    <div className="relative min-h-dvh overflow-x-clip bg-transparent text-foreground">
+      <GalaxyBackground />
       {booting && <BootSequence onDone={() => setBooting(false)} />}
       {!booting && (
         <>
