@@ -653,6 +653,36 @@ const SUGGESTED_PROMPTS = [
   "Where's she headed next?",
 ];
 
+const RABBIT_HOLE_FACTS = [
+  "A day on Venus is longer than a year on Venus. Somehow I know this now, and I'm not sure what to do with that information.",
+  "Octopuses have three hearts, and when they swim, one of them just stops. Completely unnecessary information. You're welcome.",
+  "There's a species of jellyfish that can age backwards. Biologically immortal. Meanwhile I can't even keep a succulent alive.",
+  "The word 'serendipity' was coined from a Persian fairy tale called 'The Three Princes of Serendip.' Even randomness has backstory.",
+  "Bananas are technically berries, but strawberries aren't. Botany has been lying to us this whole time.",
+  "Forests use fungi to send nutrients and messages between trees. Trees gossip. I respect that.",
+  "The first computer bug was an actual moth stuck in a relay. We've gone from literal moths to metaphorical chaos. Impressive.",
+  "Crows can remember human faces and hold grudges. So if one looks at you funny, you probably deserve it.",
+  "There's a cloud of alcohol in space roughly the size of our solar system. The universe knows what it's doing.",
+  "Wombat poop is cube-shaped. Nature has a sense of geometry and apparently a lot of free time.",
+];
+
+const BUG_EXE_SEQUENCE = [
+  "> bug.exe",
+  "INITIALIZING DEBUGGER...",
+  "██████████████ 100%",
+  "Scanning...",
+  "Problem found.",
+  "Cause: unknown.",
+  "Possible solution: stare at it harder.",
+  "Attempting solution...",
+  "...",
+  "...",
+  "The bug has chosen violence.",
+  "STATUS: unresolved.",
+];
+
+const BUG_EXE_FINALE = "I've stared at it long enough.\n\nIt should apologise by now.";
+
 // Swap this for a real API call (OpenAI / Gemini / Lovable AI Gateway) later.
 async function generateKaiReply(input: string): Promise<string> {
   const q = input.toLowerCase();
