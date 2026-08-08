@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Rocket,
   Github,
-  FileText,
+  
   Sparkles,
   Cpu,
   Satellite,
@@ -559,12 +559,6 @@ function HeroLeft() {
         >
           <Github className="h-4 w-4" /> GitHub
         </a>
-        <button
-          onClick={() => toast("Resume module — still in orbit ✧")}
-          className="btn-soft inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-light text-white/70 hover:[&]:-translate-y-0.5 hover:text-white"
-        >
-          <FileText className="h-4 w-4" /> Resume
-        </button>
       </div>
     </div>
   );
