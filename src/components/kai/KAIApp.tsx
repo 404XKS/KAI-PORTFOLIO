@@ -2048,7 +2048,7 @@ export default function KAIApp() {
   }, []);
 
   return (
-    <div className="relative min-h-dvh overflow-x-clip bg-transparent text-foreground">
+    <div className="relative isolate min-h-dvh overflow-x-clip bg-transparent text-foreground">
       <GalaxyBackground />
       {booting && <BootSequence onDone={() => setBooting(false)} />}
       {!booting && (
