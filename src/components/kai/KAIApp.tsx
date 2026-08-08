@@ -889,7 +889,13 @@ function ChatBubble({ msg }: { msg: ChatMsg }) {
     hour: "2-digit",
     minute: "2-digit",
   });
-  const html = msg.text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const html = msg.text
+    .replace(/```([\s\S]*?)```/g, (_, code) => {
+      const cleaned = code.replace(/^\n|\n$/g, "");
+      return `<pre class="my-1.5 overflow-x-auto rounded-lg border border-white/10 bg-black/40 px-2.5 py-1.5 font-mono text-xs text-[color:var(--cyan-glow)]">${cleaned.replace(/</g, "&lt;")}</pre>`;
+    })
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br />");
   return (
     <div className={`flex items-end gap-2 ${isUser ? "flex-row-reverse" : ""}`}>
       <ChatAvatar role={msg.role} />
