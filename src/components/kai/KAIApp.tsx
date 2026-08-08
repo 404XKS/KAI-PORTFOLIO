@@ -133,9 +133,9 @@ function KaiMark({ className }: { className?: string }) {
     <svg viewBox="0 0 72 72" fill="none" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="kai-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="oklch(0.82 0.16 205)" />
-          <stop offset="0.5" stopColor="oklch(0.72 0.2 245)" />
-          <stop offset="1" stopColor="oklch(0.68 0.22 300)" />
+          <stop offset="0" stopColor="var(--cyan-glow)" />
+          <stop offset="0.5" stopColor="var(--electric)" />
+          <stop offset="1" stopColor="var(--violet-glow)" />
         </linearGradient>
       </defs>
       {/* hex-cut aperture frame */}
@@ -396,8 +396,8 @@ function Constellations() {
     >
       <defs>
         <linearGradient id="constline" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="oklch(0.85 0.11 208)" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="oklch(0.82 0.09 295)" stopOpacity="0.25" />
+          <stop offset="0%" stopColor="var(--cyan-glow)" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="var(--lavender)" stopOpacity="0.25" />
         </linearGradient>
       </defs>
       {CONSTELLATIONS.map((group, gi) => (
@@ -507,7 +507,7 @@ function TopNav({ onCmd }: { onCmd: () => void }) {
 
   return (
     <header className="fixed top-4 left-1/2 z-50 -translate-x-1/2 px-4">
-      <nav className="glass-strong flex items-center gap-1 rounded-full px-2 py-1.5 shadow-[0_10px_40px_-10px_oklch(0.72_0.2_245/0.4)]">
+      <nav className="glass-strong flex items-center gap-1 rounded-full px-2 py-1.5 shadow-[0_10px_40px_-10px_var(--glow-soft)]">
         <a
           href="#home"
           className="flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold"
@@ -683,13 +683,13 @@ function KaiCore() {
           className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--cyan-glow)]"
           style={{
             transform: `rotate(${a}deg) translate(165px) rotate(-${a}deg)`,
-            boxShadow: "0 0 16px oklch(0.82 0.16 205 / 0.9)",
+            boxShadow: "0 0 16px var(--glow-strong)",
             animation: `twinkle 3s ease-in-out ${i * 0.4}s infinite`,
           }}
         />
       ))}
 
-      <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-[color:var(--electric)]/25 via-[#0a0a14]/90 to-[color:var(--violet-glow)]/25 shadow-[0_0_80px_oklch(0.72_0.2_245/0.5)] backdrop-blur-xl">
+      <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-[color:var(--electric)]/25 via-[#0a0a14]/90 to-[color:var(--violet-glow)]/25 shadow-[0_0_80px_var(--glow-soft)] backdrop-blur-xl">
         <span className="absolute inset-0 rounded-full ring-1 ring-white/10 animate-pulse-glow" />
         <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
           <span className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-[color:var(--cyan-glow)]/70 to-transparent animate-scan" />
@@ -699,8 +699,8 @@ function KaiCore() {
             <defs>
               <linearGradient id="core-g" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#ffffff" />
-                <stop offset="0.5" stopColor="oklch(0.82 0.16 205)" />
-                <stop offset="1" stopColor="oklch(0.7 0.22 300)" />
+                <stop offset="0.5" stopColor="var(--cyan-glow)" />
+                <stop offset="1" stopColor="var(--violet-glow)" />
               </linearGradient>
             </defs>
             <text
@@ -868,13 +868,13 @@ function ChatKAI() {
   };
 
   return (
-    <div className="glass-strong relative flex h-[560px] flex-col overflow-hidden rounded-3xl p-4 shadow-[0_30px_80px_-30px_oklch(0.72_0.2_245/0.5)]">
+    <div className="glass-strong relative flex h-[560px] flex-col overflow-hidden rounded-3xl p-4 shadow-[0_30px_80px_-30px_var(--glow-soft)]">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[color:var(--electric)]/10 via-transparent to-[color:var(--violet-glow)]/10" />
 
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/5 pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] shadow-[0_0_20px_oklch(0.72_0.2_245/0.6)]">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] shadow-[0_0_20px_var(--glow-soft)]">
             <span className="font-display text-[10px] font-bold tracking-wider text-white">
               KAI
             </span>
@@ -968,7 +968,7 @@ function ChatKAI() {
 function ChatAvatar({ role }: { role: "user" | "kai" }) {
   if (role === "kai") {
     return (
-      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] font-display text-[9px] font-bold tracking-wider text-white shadow-[0_0_16px_oklch(0.72_0.2_245/0.5)]">
+      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] font-display text-[9px] font-bold tracking-wider text-white shadow-[0_0_16px_var(--glow-soft)]">
         KAI
       </div>
     );
@@ -999,7 +999,7 @@ function ChatBubble({ msg }: { msg: ChatMsg }) {
       <div
         className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
           isUser
-            ? "rounded-br-sm bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] text-white shadow-[0_10px_30px_-15px_oklch(0.72_0.2_245/0.8)]"
+            ? "rounded-br-sm bg-gradient-to-br from-[color:var(--electric)] to-[color:var(--violet-glow)] text-white shadow-[0_10px_30px_-15px_var(--glow-soft)]"
             : "rounded-bl-sm border border-white/5 bg-white/5 text-white/95"
         }`}
       >
@@ -1137,9 +1137,9 @@ function ProfilePhoto() {
       <svg viewBox="0 0 200 200" className="pointer-events-none absolute inset-0 h-full w-full animate-rotate-slow">
         <defs>
           <linearGradient id="profile-ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="oklch(0.82 0.16 205)" />
-            <stop offset="0.5" stopColor="oklch(0.72 0.2 245)" />
-            <stop offset="1" stopColor="oklch(0.68 0.22 300)" />
+            <stop offset="0" stopColor="var(--cyan-glow)" />
+            <stop offset="0.5" stopColor="var(--electric)" />
+            <stop offset="1" stopColor="var(--violet-glow)" />
           </linearGradient>
         </defs>
         <circle
@@ -1623,7 +1623,7 @@ function Skills() {
         {SKILLS.map((s, i) => (
           <div
             key={s.name}
-            className="group relative overflow-hidden rounded-2xl glass p-5 hover-lift hover:border-[color:var(--electric)]/60 hover:shadow-[0_20px_50px_-15px_oklch(0.72_0.2_245/0.6)]"
+            className="group relative overflow-hidden rounded-2xl glass p-5 hover-lift hover:border-[color:var(--electric)]/60 hover:shadow-[0_20px_50px_-15px_var(--glow-soft)]"
             style={{ animationDelay: `${i * 100}ms` }}
           >
             <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[color:var(--electric)]/0 to-[color:var(--violet-glow)]/0 group-hover:from-[color:var(--electric)]/10 group-hover:to-[color:var(--violet-glow)]/10 transition-colors" />
@@ -1984,7 +1984,7 @@ function useEasterEggs(setSecret: (b: boolean) => void) {
   useEffect(() => {
     console.log(
       "%cKAI :: Kashika Access Interface",
-      "color:#7dd3fc;font-size:16px;font-weight:bold;",
+      "color:var(--cyan-glow);font-size:16px;font-weight:bold;",
     );
     console.log(
       "%cIf you're reading this, you're already inside. Try the Konami code.",
@@ -2018,7 +2018,7 @@ function useEasterEggs(setSecret: (b: boolean) => void) {
 function Satellite2D() {
   return (
     <div className="pointer-events-none fixed bottom-8 left-8 z-40 animate-float-slow">
-      <div className="relative flex items-center gap-2 rounded-full glass-strong px-3 py-1.5 shadow-[0_10px_40px_-10px_oklch(0.72_0.2_245/0.6)]">
+      <div className="relative flex items-center gap-2 rounded-full glass-strong px-3 py-1.5 shadow-[0_10px_40px_-10px_var(--glow-soft)]">
         <Satellite className="h-4 w-4 text-[color:var(--cyan-glow)]" />
         <span className="font-mono text-[10px] uppercase tracking-widest text-white">
           orbit :: 408 km
