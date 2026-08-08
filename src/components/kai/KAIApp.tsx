@@ -712,6 +712,7 @@ function ChatKAI() {
   const [messages, setMessages] = useState<ChatMsg[]>([KAI_GREETING]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [typingLabel, setTypingLabel] = useState("KAI is thinking");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -720,6 +721,13 @@ function ChatKAI() {
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, typing]);
 
+  const addKaiMessage = (text: string) => {
+    setMessages((m) => [
+      ...m,
+      { id: `k-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, role: "kai", text, time: Date.now() },
+    ]);
+  };
+
   const send = async (text: string) => {
     const t = text.trim();
     if (!t || typing) return;
@@ -727,12 +735,39 @@ function ChatKAI() {
     setMessages((m) => [...m, user]);
     setInput("");
     setTyping(true);
+
+    const cmd = t.toLowerCase();
+
+    if (cmd === "rabbit.hole") {
+      setTypingLabel("opening rabbit hole...");
+      await new Promise((r) => setTimeout(r, 900 + Math.random() * 500));
+      const fact = RABBIT_HOLE_FACTS[Math.floor(Math.random() * RABBIT_HOLE_FACTS.length)];
+      setTyping(false);
+      setTypingLabel("KAI is thinking");
+      addKaiMessage(`Today's unnecessary piece of information:\n\n${fact}\n\nDid this help with anything? No. Was it interesting? Also yes.`);
+      return;
+    }
+
+    if (cmd === "bug.exe") {
+      setTypingLabel("initializing debugger...");
+      await new Promise((r) => setTimeout(r, 600));
+      setTyping(false);
+      for (const line of BUG_EXE_SEQUENCE) {
+        addKaiMessage(`\`\`\`\n${line}\n\`\`\``);
+        await new Promise((r) => setTimeout(r, line.startsWith("...") ? 700 : 350));
+      }
+      setTyping(true);
+      setTypingLabel("KAI is thinking");
+      await new Promise((r) => setTimeout(r, 700));
+      setTyping(false);
+      addKaiMessage(BUG_EXE_FINALE);
+      return;
+    }
+
+    setTypingLabel("KAI is thinking");
     const reply = await generateKaiReply(t);
     setTyping(false);
-    setMessages((m) => [
-      ...m,
-      { id: `k-${Date.now()}`, role: "kai", text: reply, time: Date.now() },
-    ]);
+    addKaiMessage(reply);
   };
 
   return (
