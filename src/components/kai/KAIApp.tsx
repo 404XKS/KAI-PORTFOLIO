@@ -1024,25 +1024,22 @@ function About() {
         </div>
         <div className="max-w-xl space-y-7 text-[17px] leading-[1.85] font-light text-muted-foreground">
           <p>
-            I grew up around forests, so quiet still feels like the normal
-            setting for a day.
+            I like quiet places — maybe growing up around forests probably has
+            something to do with that.
           </p>
           <p>
-            Most of my favourite evenings look the same — a blanket, snacks, and
-            a fantasy novel I said I&apos;d only read one chapter of.
+            Most days you&apos;ll either find me reading fantasy novels, falling
+            into another random rabbit hole, or trying to convince a bug to fix
+            itself by staring at it long enough. It hasn&apos;t worked yet, but
+            I&apos;m committed.
           </p>
           <p>
-            I like learning things that have nothing to do with each other.
-            Sometimes it&apos;s code. Sometimes it&apos;s how a telescope
-            focuses light, or why a circuit refuses to work at 11 PM.
-          </p>
-          <p>
-            I&apos;m an introvert with a very small circle of friends, and
-            somehow they&apos;re the loudest people I know. It balances out.
+            I&apos;m an introvert with a very small circle of friends. Somehow
+            they&apos;re also the loudest people I know, which feels slightly
+            unfair.
           </p>
           <p className="text-white">
-            KAI is where all of that ends up in one place — the projects, the
-            curiosity, and whatever I&apos;m in the middle of learning.
+            Anyway... welcome to my little corner of the internet.&apos;.....XD
           </p>
 
           <div className="pt-6">
