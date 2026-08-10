@@ -250,29 +250,36 @@ function GalaxyBackground() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   useEffect(() => {
+    if (reducedMotion) {
+      if (ref.current) ref.current.style.transform = "";
+      return;
+    }
     const onScroll = () => {
       if (ref.current)
         ref.current.style.transform = `translate3d(0, ${window.scrollY * -0.02}px, 0)`;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [reducedMotion]);
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-galaxy">
-      <div className="absolute inset-[-12%] bg-galaxy-veil animate-galaxy opacity-80" />
+      <div
+        className={`absolute inset-[-12%] bg-galaxy-veil opacity-80 ${reducedMotion ? "" : "animate-galaxy"}`}
+      />
       <div ref={ref} className="absolute inset-0 will-change-transform">
         {mounted && stars.map((st, i) => (
           <span
             key={i}
-            className="absolute rounded-full bg-white animate-twinkle"
+            className={`absolute rounded-full bg-white ${reducedMotion ? "" : "animate-twinkle"}`}
             style={{
               left: `${st.x}%`,
               top: `${st.y}%`,
               width: `${st.s}px`,
               height: `${st.s}px`,
               opacity: st.o,
-              animationDelay: `${st.d}s`,
-              animationDuration: `${5 + st.d}s`,
+              ...(reducedMotion
+                ? {}
+                : { animationDelay: `${st.d}s`, animationDuration: `${5 + st.d}s` }),
             }}
           />
         ))}
