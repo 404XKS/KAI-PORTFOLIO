@@ -1251,7 +1251,7 @@ type Project = {
   id: string;
   name: string;
   tagline: string;
-  status: "Live" | "Beta" | "In Orbit" | "Prototype";
+  status: "Live" | "Beta" | "In Orbit" | "Prototype" | "In Development";
   stack: string[];
   tags: string[];
   overview: string;
