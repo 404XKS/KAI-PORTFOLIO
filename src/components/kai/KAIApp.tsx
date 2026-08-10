@@ -1405,6 +1405,34 @@ const PROJECTS: Project[] = [
     icon: Sparkles,
     accent: "from-[color:var(--electric)] to-[color:var(--violet-glow)]",
   },
+  {
+    id: "mind-canvas",
+    name: "Mind Canvas",
+    tagline: "A calm, AI-powered wellness companion for Class 11 & 12 students.",
+    status: "In Development",
+    stack: ["React", "TypeScript", "AI APIs", "Local Storage"],
+    tags: ["wellness", "education", "ai", "mental-health"],
+    overview:
+      "Mind Canvas is a private, secure space where students can check in with themselves, untangle a stressful day, and find small, guided ways to feel a little lighter — all without performance pressure.",
+    problem:
+      "Board-year stress is real, but most wellness apps either feel clinical, childish, or too public for teenagers to actually use.",
+    solution:
+      "A calm, judgment-free companion that offers mood check-ins, micro-journaling prompts, breathing exercises, and gentle AI conversations that stay completely on-device.",
+    architecture:
+      "Local-first React app with encrypted browser storage, a tiny on-device sentiment model, and an optional AI gateway only when the user explicitly opts in.",
+    technologies: ["React", "TypeScript", "IndexedDB", "AI Gateway"],
+    lessons: [
+      "Privacy is the feature, not the footnote.",
+      "Small rituals beat big interventions for daily mental health.",
+    ],
+    roadmap: [
+      "Daily mood timeline with patterns",
+      "Personalized coping toolkit",
+      "Offline-first crisis resources",
+    ],
+    icon: Heart,
+    accent: "from-[color:var(--lavender)] to-[color:var(--violet-glow)]",
+  },
 ];
 
 function Projects() {
