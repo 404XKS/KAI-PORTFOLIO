@@ -317,8 +317,6 @@ function StarField() {
           }}
         />
       ))}
-        />
-      ))}
     </div>
   );
 }
