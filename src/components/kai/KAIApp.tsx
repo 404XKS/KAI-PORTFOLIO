@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Rocket,
   Github,
-  
+  Heart,
   Sparkles,
   Cpu,
   Satellite,
