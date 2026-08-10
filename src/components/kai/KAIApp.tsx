@@ -221,7 +221,20 @@ function AccentToggle() {
   );
 }
 
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return reduced;
+}
+
 function GalaxyBackground() {
+  const reducedMotion = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const stars = useMemo(
     () =>
@@ -237,29 +250,36 @@ function GalaxyBackground() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   useEffect(() => {
+    if (reducedMotion) {
+      if (ref.current) ref.current.style.transform = "";
+      return;
+    }
     const onScroll = () => {
       if (ref.current)
         ref.current.style.transform = `translate3d(0, ${window.scrollY * -0.02}px, 0)`;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [reducedMotion]);
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-galaxy">
-      <div className="absolute inset-[-12%] bg-galaxy-veil animate-galaxy opacity-80" />
+      <div
+        className={`absolute inset-[-12%] bg-galaxy-veil opacity-80 ${reducedMotion ? "" : "animate-galaxy"}`}
+      />
       <div ref={ref} className="absolute inset-0 will-change-transform">
         {mounted && stars.map((st, i) => (
           <span
             key={i}
-            className="absolute rounded-full bg-white animate-twinkle"
+            className={`absolute rounded-full bg-white ${reducedMotion ? "" : "animate-twinkle"}`}
             style={{
               left: `${st.x}%`,
               top: `${st.y}%`,
               width: `${st.s}px`,
               height: `${st.s}px`,
               opacity: st.o,
-              animationDelay: `${st.d}s`,
-              animationDuration: `${5 + st.d}s`,
+              ...(reducedMotion
+                ? {}
+                : { animationDelay: `${st.d}s`, animationDuration: `${5 + st.d}s` }),
             }}
           />
         ))}
@@ -270,6 +290,7 @@ function GalaxyBackground() {
 }
 
 function StarField() {
+  const reducedMotion = usePrefersReducedMotion();
   const stars = useMemo(
     () =>
       Array.from({ length: 90 }).map(() => ({
@@ -285,13 +306,13 @@ function StarField() {
       {stars.map((s, i) => (
         <span
           key={i}
-          className="absolute rounded-full bg-white animate-twinkle"
+          className={`absolute rounded-full bg-white ${reducedMotion ? "" : "animate-twinkle"}`}
           style={{
             left: `${s.x}%`,
             top: `${s.y}%`,
             width: `${s.s}px`,
             height: `${s.s}px`,
-            animationDelay: `${s.d}s`,
+            ...(reducedMotion ? {} : { animationDelay: `${s.d}s` }),
             opacity: 0.7,
           }}
         />
