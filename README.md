@@ -102,11 +102,7 @@ npm run dev
 
 ## 💭 Philosophy
 
-I believe the best way to learn is to build.
-
-Every project starts with curiosity, grows through experimentation, and ends with a lesson that shapes the next idea.
-
-KAI isn't a finished portfolio. It's a living collection of everything I'm learning along the way.
+I believe the best way to learn is to build. Every project starts with curiosity, grows through experimentation, and ends with a lesson that shapes the next idea. KAI isn't a finished portfolio. It's a living collection of everything I'm learning along the way.
 
 ---
 
