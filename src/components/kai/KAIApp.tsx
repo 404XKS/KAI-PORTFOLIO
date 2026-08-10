@@ -290,6 +290,7 @@ function GalaxyBackground() {
 }
 
 function StarField() {
+  const reducedMotion = usePrefersReducedMotion();
   const stars = useMemo(
     () =>
       Array.from({ length: 90 }).map(() => ({
@@ -305,15 +306,17 @@ function StarField() {
       {stars.map((s, i) => (
         <span
           key={i}
-          className="absolute rounded-full bg-white animate-twinkle"
+          className={`absolute rounded-full bg-white ${reducedMotion ? "" : "animate-twinkle"}`}
           style={{
             left: `${s.x}%`,
             top: `${s.y}%`,
             width: `${s.s}px`,
             height: `${s.s}px`,
-            animationDelay: `${s.d}s`,
+            ...(reducedMotion ? {} : { animationDelay: `${s.d}s` }),
             opacity: 0.7,
           }}
+        />
+      ))}
         />
       ))}
     </div>
