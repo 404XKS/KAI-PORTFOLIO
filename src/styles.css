@@ -414,20 +414,20 @@
 
 /* ---- Deep space galaxy backdrop (accent independent) ---- */
 @utility bg-galaxy {
-  background-color: #060815;
+  background-color: #03040a;
   background-image:
-    radial-gradient(ellipse 95% 65% at 8% -6%, oklch(0.45 0.11 280 / 0.55), transparent 62%),
-    radial-gradient(ellipse 80% 58% at 95% 4%, oklch(0.4 0.09 238 / 0.5), transparent 64%),
-    radial-gradient(ellipse 85% 62% at 82% 60%, oklch(0.4 0.1 310 / 0.45), transparent 66%),
-    radial-gradient(ellipse 78% 52% at 10% 78%, oklch(0.4 0.08 202 / 0.4), transparent 66%),
-    radial-gradient(ellipse 62% 48% at 46% 42%, oklch(0.34 0.07 268 / 0.4), transparent 72%),
-    linear-gradient(180deg, oklch(0.22 0.05 272), oklch(0.17 0.04 266) 50%, oklch(0.15 0.035 276) 100%);
+    radial-gradient(ellipse 95% 65% at 8% -6%, oklch(0.35 0.09 280 / 0.42), transparent 62%),
+    radial-gradient(ellipse 80% 58% at 95% 4%, oklch(0.3 0.07 238 / 0.38), transparent 64%),
+    radial-gradient(ellipse 85% 62% at 82% 60%, oklch(0.32 0.08 310 / 0.35), transparent 66%),
+    radial-gradient(ellipse 78% 52% at 10% 78%, oklch(0.28 0.06 202 / 0.32), transparent 66%),
+    radial-gradient(ellipse 62% 48% at 46% 42%, oklch(0.24 0.05 268 / 0.32), transparent 72%),
+    linear-gradient(180deg, oklch(0.16 0.04 272), oklch(0.12 0.03 266) 50%, oklch(0.1 0.03 276) 100%);
 }
 
 @utility bg-galaxy-veil {
   background-image:
-    radial-gradient(ellipse 40% 30% at 30% 22%, oklch(0.45 0.1 295 / 0.16), transparent 70%),
-    radial-gradient(ellipse 35% 28% at 70% 70%, oklch(0.45 0.09 215 / 0.14), transparent 70%);
+    radial-gradient(ellipse 40% 30% at 30% 22%, oklch(0.35 0.08 295 / 0.12), transparent 70%),
+    radial-gradient(ellipse 35% 28% at 70% 70%, oklch(0.35 0.07 215 / 0.1), transparent 70%);
   filter: blur(40px);
 }
 
@@ -436,3 +436,17 @@
   50% { transform: translate3d(-1.5%, 1.2%, 0) scale(1.09); }
 }
 .animate-galaxy { animation: galaxy-drift 40s ease-in-out infinite; }
+
+@keyframes comet-streak {
+  0% { transform: translate3d(0, 0, 0) rotate(-35deg); opacity: 0; }
+  5% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(-110vw, 70vh, 0) rotate(-35deg); opacity: 0; }
+}
+.animate-comet { animation: comet-streak 14s ease-in-out infinite; }
+
+@keyframes comet-tail-fade {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.animate-comet-tail { animation: comet-tail-fade 3s ease-in-out infinite; }
