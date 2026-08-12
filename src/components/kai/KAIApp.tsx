@@ -385,6 +385,60 @@ function ShootingStars() {
   );
 }
 
+function Comets() {
+  const reducedMotion = usePrefersReducedMotion();
+  const comets = useMemo(
+    () =>
+      Array.from({ length: 3 }).map((_, i) => ({
+        top: 8 + Math.random() * 35,
+        left: 60 + Math.random() * 35,
+        delay: i * 8 + Math.random() * 12,
+        duration: 12 + Math.random() * 8,
+        tail: 160 + Math.random() * 120,
+      })),
+    [],
+  );
+  if (reducedMotion) return null;
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {comets.map((c, i) => (
+        <div
+          key={i}
+          className="absolute animate-comet"
+          style={{
+            top: `${c.top}%`,
+            left: `${c.left}%`,
+            animationDelay: `${c.delay}s`,
+            animationDuration: `${c.duration}s`,
+          }}
+        >
+          {/* glowing head */}
+          <span
+            className="absolute block h-1.5 w-1.5 rounded-full bg-white"
+            style={{
+              boxShadow:
+                "0 0 10px 2px oklch(0.9 0.06 280 / 0.9), 0 0 24px 6px oklch(0.8 0.08 260 / 0.4)",
+            }}
+          />
+          {/* fading tail */}
+          <span
+            className="absolute block h-px origin-left animate-comet-tail"
+            style={{
+              left: "-2px",
+              top: "2px",
+              width: `${c.tail}px`,
+              transform: "rotate(180deg)",
+              background:
+                "linear-gradient(90deg, oklch(0.95 0.04 280 / 0.85), oklch(0.85 0.08 250 / 0.35) 40%, transparent)",
+              filter: "drop-shadow(0 0 8px oklch(0.85 0.1 250 / 0.5))",
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const CONSTELLATIONS = [
   [
     [8, 22],
