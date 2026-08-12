@@ -284,7 +284,8 @@ function GalaxyBackground() {
           />
         ))}
       </div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(5,6,15,0.55)_100%)]" />
+      <Comets />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(3,4,10,0.65)_100%)]" />
     </div>
   );
 }
