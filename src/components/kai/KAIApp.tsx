@@ -403,21 +403,21 @@ function Comets() {
   useEffect(() => {
     if (reducedMotion) return;
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const maxComets = isMobile ? 1 : 2;
-    const minInterval = isMobile ? 22000 : 16000;
-    const maxInterval = isMobile ? 42000 : 32000;
+    const maxComets = 1;
+    const minInterval = isMobile ? 32000 : 26000;
+    const maxInterval = isMobile ? 60000 : 50000;
 
     const spawn = () => {
       setComets((prev) => {
         if (prev.length >= maxComets) return prev;
         const id = ++idRef.current;
-        const duration = 18 + Math.random() * 14;
+        const duration = 20 + Math.random() * 12;
         const comet = {
           id,
           top: 4 + Math.random() * 28,
           left: 55 + Math.random() * 40,
           duration,
-          tail: 120 + Math.random() * 100,
+          tail: 110 + Math.random() * 90,
         };
         setTimeout(() => {
           setComets((current) => current.filter((c) => c.id !== id));
@@ -434,7 +434,7 @@ function Comets() {
       }, delay);
     };
 
-    const initialDelay = setTimeout(spawn, 5000 + Math.random() * 6000);
+    const initialDelay = setTimeout(spawn, 8000 + Math.random() * 8000);
     schedule();
 
     return () => {
@@ -460,7 +460,7 @@ function Comets() {
             className="absolute block h-1 w-1 rounded-full bg-white"
             style={{
               boxShadow:
-                "0 0 8px 2px oklch(0.9 0.05 280 / 0.7), 0 0 18px 4px oklch(0.8 0.06 260 / 0.3)",
+                "0 0 8px 2px oklch(0.9 0.05 280 / 0.6), 0 0 18px 4px oklch(0.8 0.06 260 / 0.25)",
             }}
           />
           <span
@@ -471,8 +471,8 @@ function Comets() {
               width: `${c.tail}px`,
               transform: "rotate(180deg)",
               background:
-                "linear-gradient(90deg, oklch(0.95 0.03 280 / 0.65), oklch(0.85 0.06 250 / 0.25) 45%, transparent)",
-              filter: "drop-shadow(0 0 6px oklch(0.85 0.08 250 / 0.4))",
+                "linear-gradient(90deg, oklch(0.95 0.03 280 / 0.55), oklch(0.85 0.06 250 / 0.2) 45%, transparent)",
+              filter: "drop-shadow(0 0 5px oklch(0.85 0.08 250 / 0.35))",
             }}
           />
         </div>
@@ -675,7 +675,6 @@ function Hero() {
       <Constellations />
       <StarField />
       <Particles />
-      <ShootingStars />
 
       <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-6 pb-16 lg:grid-cols-[1.02fr_0.82fr_1.06fr] lg:items-center">
         <HeroLeft />
