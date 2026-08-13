@@ -28,6 +28,7 @@ import {
   Coffee,
   Music,
   Moon,
+  AudioLines,
 } from "lucide-react";
 import {
   Dialog,
@@ -901,7 +902,7 @@ async function generateKaiReply(input: string): Promise<string> {
   const q = input.toLowerCase();
   await new Promise((r) => setTimeout(r, 700 + Math.random() * 700));
   if (q.includes("project") || q.includes("building") || q.includes("built"))
-    return "Oh, plenty ✧ **AstroScope** for stargazing, **Focusly** for the days focus refuses to show up, **Atlas** for messy creative ideas, **Gravity Sandbox** because orbits are beautiful, **Mind Canvas** for when your head gets too loud, and **me** — KAI. Scroll down to Projects and I'll open any of them for you.";
+    return "Oh, plenty ✧ **AstroScope** for stargazing, **Focusly** for the days focus refuses to show up, **Atlas** for messy creative ideas, **Gravity Sandbox** because orbits are beautiful, **Mind Canvas** for when your head gets too loud, **Echo** for voice-first memories, and **me** — KAI. Scroll down to Projects and I'll open any of them for you.";
   if (q.includes("stack") || q.includes("tech"))
     return "She's happiest in **React, TypeScript and Tailwind**, with **TanStack Start** holding it together. Backend is Node + SQLite + edge functions, and the AI side is LLM APIs, embeddings and a lot of prompt tinkering. Figma for daydreaming first.";
   if (q.includes("learn") || q.includes("into lately") || q.includes("lately"))
@@ -1528,6 +1529,34 @@ const PROJECTS: Project[] = [
     icon: Heart,
     accent: "from-[color:var(--lavender)] to-[color:var(--violet-glow)]",
   },
+  {
+    id: "echo",
+    name: "Echo",
+    tagline: "A voice-first memory companion that listens, remembers, and reflects back.",
+    status: "In Development",
+    stack: ["React", "TypeScript", "Web Audio API", "AI APIs"],
+    tags: ["voice", "memory", "ai", "audio"],
+    overview:
+      "Echo is an ongoing experiment in ambient, voice-driven journaling — a small companion you can talk to, and that quietly surfaces patterns in your thoughts over time.",
+    problem:
+      "Most journaling apps demand effort. Voice is faster and more honest, but few tools treat spoken thoughts as first-class memories.",
+    solution:
+      "A voice-first interface that records short reflections, transcribes them privately, and uses a small AI layer to reflect back themes, moods, and forgotten ideas when you need them.",
+    architecture:
+      "React shell around the Web Audio API, local encrypted storage for transcripts, and a lightweight AI gateway for optional summarization and pattern extraction.",
+    technologies: ["React", "TypeScript", "Web Audio API", "AI Gateway"],
+    lessons: [
+      "Voice UI is 90% confidence and 10% transcription.",
+      "The best memory tool is the one you actually speak to.",
+    ],
+    roadmap: [
+      "On-device transcription fallback",
+      "Thematic memory clusters",
+      "Daily reflection prompts via voice",
+    ],
+    icon: AudioLines,
+    accent: "from-[color:var(--cyan-glow)] to-[color:var(--lavender)]",
+  },
 ];
 
 function Projects() {
@@ -1554,7 +1583,9 @@ function Projects() {
                       ? "lg:col-span-2 lg:-mt-2"
                       : i === 4
                         ? "lg:col-span-2 lg:mt-4"
-                        : "lg:col-span-6 lg:mt-2"
+                        : i === 5
+                          ? "lg:col-span-3 lg:mt-2"
+                          : "lg:col-span-3 lg:mt-2"
             }
           >
             <ProjectCard project={p} onOpen={() => setOpen(p)} />
