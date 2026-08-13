@@ -28,6 +28,7 @@ import {
   Coffee,
   Music,
   Moon,
+  AudioLines,
 } from "lucide-react";
 import {
   Dialog,
