@@ -1530,7 +1530,6 @@ const PROJECTS: Project[] = [
     accent: "from-[color:var(--lavender)] to-[color:var(--violet-glow)]",
   },
   {
-   {
     id: "echo",
     name: "Echo",
     tagline: "A voice-first memory companion that listens, remembers, and reflects back.",
