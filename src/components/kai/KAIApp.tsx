@@ -1583,7 +1583,9 @@ function Projects() {
                       ? "lg:col-span-2 lg:-mt-2"
                       : i === 4
                         ? "lg:col-span-2 lg:mt-4"
-                        : "lg:col-span-6 lg:mt-2"
+                        : i === 5
+                          ? "lg:col-span-3 lg:mt-2"
+                          : "lg:col-span-3 lg:mt-2"
             }
           >
             <ProjectCard project={p} onOpen={() => setOpen(p)} />
