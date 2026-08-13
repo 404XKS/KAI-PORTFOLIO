@@ -902,7 +902,7 @@ async function generateKaiReply(input: string): Promise<string> {
   const q = input.toLowerCase();
   await new Promise((r) => setTimeout(r, 700 + Math.random() * 700));
   if (q.includes("project") || q.includes("building") || q.includes("built"))
-    return "Oh, plenty ✧ **AstroScope** for stargazing, **Focusly** for the days focus refuses to show up, **Atlas** for messy creative ideas, **Gravity Sandbox** because orbits are beautiful, **Mind Canvas** for when your head gets too loud, and **me** — KAI. Scroll down to Projects and I'll open any of them for you.";
+    return "Oh, plenty ✧ **AstroScope** for stargazing, **Focusly** for the days focus refuses to show up, **Atlas** for messy creative ideas, **Gravity Sandbox** because orbits are beautiful, **Mind Canvas** for when your head gets too loud, **Echo** for voice-first memories, and **me** — KAI. Scroll down to Projects and I'll open any of them for you.";
   if (q.includes("stack") || q.includes("tech"))
     return "She's happiest in **React, TypeScript and Tailwind**, with **TanStack Start** holding it together. Backend is Node + SQLite + edge functions, and the AI side is LLM APIs, embeddings and a lot of prompt tinkering. Figma for daydreaming first.";
   if (q.includes("learn") || q.includes("into lately") || q.includes("lately"))
