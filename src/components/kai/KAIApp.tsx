@@ -1529,6 +1529,34 @@ const PROJECTS: Project[] = [
     icon: Heart,
     accent: "from-[color:var(--lavender)] to-[color:var(--violet-glow)]",
   },
+  {
+    id: "echo",
+    name: "Echo",
+    tagline: "A voice-first memory companion that listens, remembers, and reflects back.",
+    status: "In Development",
+    stack: ["React", "TypeScript", "Web Audio API", "AI APIs"],
+    tags: ["voice", "memory", "ai", "audio"],
+    overview:
+      "Echo is an ongoing experiment in ambient, voice-driven journaling — a small companion you can talk to, and that quietly surfaces patterns in your thoughts over time.",
+    problem:
+      "Most journaling apps demand effort. Voice is faster and more honest, but few tools treat spoken thoughts as first-class memories.",
+    solution:
+      "A voice-first interface that records short reflections, transcribes them privately, and uses a small AI layer to reflect back themes, moods, and forgotten ideas when you need them.",
+    architecture:
+      "React shell around the Web Audio API, local encrypted storage for transcripts, and a lightweight AI gateway for optional summarization and pattern extraction.",
+    technologies: ["React", "TypeScript", "Web Audio API", "AI Gateway"],
+    lessons: [
+      "Voice UI is 90% confidence and 10% transcription.",
+      "The best memory tool is the one you actually speak to.",
+    ],
+    roadmap: [
+      "On-device transcription fallback",
+      "Thematic memory clusters",
+      "Daily reflection prompts via voice",
+    ],
+    icon: AudioLines,
+    accent: "from-[color:var(--cyan-glow)] to-[color:var(--lavender)]",
+  },
 ];
 
 function Projects() {
