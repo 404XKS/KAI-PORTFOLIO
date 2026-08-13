@@ -1531,48 +1531,30 @@ const PROJECTS: Project[] = [
   },
   {
    {
-  id: "echo",
-  name: "ECHO",
-  tagline: "Build a digital twin that learns who you are.",
-  status: "In Development",
-
-  stack: [
-    "React",
-    "TypeScript",
-    "AI APIs",
-    "Web Audio API",
-    "Local Storage"
-  ],
-
-  tags: [
-    "digital twin",
-    "AI",
-    "memory",
-    "personality",
-    "simulation"
-  ],
-
-  overview:
-    "ECHO is an ongoing experiment in building a digital twin of yourself — an AI model that gradually learns your personality, preferences, interests, communication style, decision patterns, and the way you respond to different situations.",
-
-  problem:
-    "Most AI assistants are designed to help you, but they do not attempt to understand you as an individual. A digital twin should be more than a chatbot with a custom prompt. It should continuously learn from conversations, remember meaningful information, recognize patterns, and become increasingly capable of predicting how you might think, respond, or make decisions.",
-
-  solution:
-    "ECHO creates a personal digital twin through conversation and structured learning. Instead of requiring the user to fill out a massive personality questionnaire, ECHO gradually learns from interactions, stores user-approved memories, builds a personality and preference model, and uses that information to simulate how the user might respond to new situations.",
-
-  architecture:
-    "A React and TypeScript interface surrounds a memory and personality layer connected to an AI gateway. Conversations are analyzed for user-approved memories, preferences, interests, communication patterns, and behavioral signals. These are stored as structured information that can be reviewed, edited, or deleted by the user. The AI layer uses the accumulated model to generate responses as the user's digital twin rather than as a generic assistant.",
-
-  
-  lessons: [
-    "A digital twin should be discovered through interaction, not created from a personality questionnaire alone.",
-    "Memory is more important than simply generating convincing responses.",
-    "The user should always be able to see, edit, and remove what the twin has learned.",
-    "A useful digital twin should explain its predictions instead of pretending to literally know what the user is thinking.",
-    "The most interesting part of a digital twin is comparing what it predicts with what the real person actually does."
-  ],
-
+    id: "echo",
+    name: "Echo",
+    tagline: "A voice-first memory companion that listens, remembers, and reflects back.",
+    status: "In Development",
+    stack: ["React", "TypeScript", "Web Audio API", "AI APIs"],
+    tags: ["voice", "memory", "ai", "audio"],
+    overview:
+      "Echo is an ongoing experiment in ambient, voice-driven journaling — a small companion you can talk to, and that quietly surfaces patterns in your thoughts over time.",
+    problem:
+      "Most journaling apps demand effort. Voice is faster and more honest, but few tools treat spoken thoughts as first-class memories.",
+    solution:
+      "A voice-first interface that records short reflections, transcribes them privately, and uses a small AI layer to reflect back themes, moods, and forgotten ideas when you need them.",
+    architecture:
+      "React shell around the Web Audio API, local encrypted storage for transcripts, and a lightweight AI gateway for optional summarization and pattern extraction.",
+    technologies: ["React", "TypeScript", "Web Audio API", "AI Gateway"],
+    lessons: [
+      "Voice UI is 90% confidence and 10% transcription.",
+      "The best memory tool is the one you actually speak to.",
+    ],
+    roadmap: [
+      "On-device transcription fallback",
+      "Thematic memory clusters",
+      "Daily reflection prompts via voice",
+    ],
 
     icon: AudioLines,
     accent: "from-[color:var(--cyan-glow)] to-[color:var(--lavender)]",
