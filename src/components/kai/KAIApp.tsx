@@ -718,7 +718,7 @@ function HeroLeft() {
           username
         </span>
         <span className="font-mono text-xs text-[color:var(--cyan-glow)]">
-          kash.ikaxoxo
+          krnl.sys
         </span>
       </div>
 
@@ -916,7 +916,7 @@ async function generateKaiReply(input: string): Promise<string> {
   if (q.includes("something about her") || q.includes("about her") || q.includes("who"))
     return "She's a Class 12 student who names her projects after stars and keeps a notebook of ideas she hasn't built yet. Curious, stubborn in the useful way, and quietly precise about details.";
   if (q.includes("contact") || q.includes("reach") || q.includes("email"))
-    return "Easiest ways to find her: **GitHub** → 404XKS · **Discord** → poizonivy0441 · **Instagram** → kash.ikaxoxo. She replies, eventually ✧";
+    return "Easiest ways to find her: **GitHub** → 404XKS · **Discord** → poizonivy0441 · **Instagram** → krnl.sys. She replies, eventually ✧";
   if (q.match(/^(hi|hey|hello|yo)/))
     return "Hey there ✧ Lovely of you to stop by. Ask me anything about Kashika — I'll point you to the right corner of this place.";
   return "Ooh, that's a new one — my memory's still growing. For now I'm best at **her projects**, **the tech stack**, **what she's learning**, or **what's coming next**.";
@@ -2022,7 +2022,7 @@ function Contact() {
   const links = [
     { icon: Github, label: "GitHub", value: "github.com/404XKS", href: "https://github.com/404XKS" },
     { icon: MessageCircle, label: "Discord", value: "poizonivy0441", href: null },
-    { icon: Instagram, label: "Instagram", value: "@kash.ikaxoxo", href: "https://instagram.com/kash.ikaxoxo" },
+    { icon: Instagram, label: "Instagram", value: "@krnl.sys", href: "https://www.instagram.com/krnl.sys/" },
   ];
   return (
     <Section
